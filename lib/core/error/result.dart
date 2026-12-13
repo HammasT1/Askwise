@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'exception_mapper.dart';
 import 'failure.dart';
 
@@ -95,4 +97,22 @@ final class Err<T> extends Result<T> {
 
   @override
   String toString() => 'Err($failure)';
+}
+
+extension ResultStreamX<T> on Stream<T> {
+  /// Wraps each event in [Ok] and turns stream errors into [Err] events, so
+  /// listeners never see a raw exception.
+  Stream<Result<T>> asResult({
+    Failure Function(Object error, StackTrace stackTrace)? onError,
+  }) => transform(
+    StreamTransformer<T, Result<T>>.fromHandlers(
+      handleData: (data, sink) => sink.add(Ok(data)),
+      handleError: (error, stackTrace, sink) => sink.add(
+        Err(
+          onError?.call(error, stackTrace) ??
+              ExceptionMapper.map(error, stackTrace),
+        ),
+      ),
+    ),
+  );
 }

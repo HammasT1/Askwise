@@ -42,22 +42,22 @@ class $ConversationsTable extends Conversations
     'createdAt',
   );
   @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.dateTime,
+    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
   @override
-  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
     'updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.dateTime,
+    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _isDeletedMeta = const VerificationMeta(
@@ -162,11 +162,11 @@ class $ConversationsTable extends Conversations
         data['${effectivePrefix}last_message_preview'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
       updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
+        DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
       isDeleted: attachedDatabase.typeMapping.read(
@@ -186,8 +186,10 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
   final String id;
   final String title;
   final String? lastMessagePreview;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+
+  /// Epoch milliseconds (UTC). Integers keep sub-second ordering exact.
+  final int createdAt;
+  final int updatedAt;
 
   /// Soft-delete flag so deletes can be undone. Rows with this set are
   /// purged when the undo window closes and again on app start.
@@ -208,8 +210,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     if (!nullToAbsent || lastMessagePreview != null) {
       map['last_message_preview'] = Variable<String>(lastMessagePreview);
     }
-    map['created_at'] = Variable<DateTime>(createdAt);
-    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
     map['is_deleted'] = Variable<bool>(isDeleted);
     return map;
   }
@@ -238,8 +240,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       lastMessagePreview: serializer.fromJson<String?>(
         json['lastMessagePreview'],
       ),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
     );
   }
@@ -250,8 +252,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'lastMessagePreview': serializer.toJson<String?>(lastMessagePreview),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
       'isDeleted': serializer.toJson<bool>(isDeleted),
     };
   }
@@ -260,8 +262,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     String? id,
     String? title,
     Value<String?> lastMessagePreview = const Value.absent(),
-    DateTime? createdAt,
-    DateTime? updatedAt,
+    int? createdAt,
+    int? updatedAt,
     bool? isDeleted,
   }) => ConversationRow(
     id: id ?? this.id,
@@ -324,8 +326,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
   final Value<String> id;
   final Value<String> title;
   final Value<String?> lastMessagePreview;
-  final Value<DateTime> createdAt;
-  final Value<DateTime> updatedAt;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
   final Value<bool> isDeleted;
   final Value<int> rowid;
   const ConversationsCompanion({
@@ -341,8 +343,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     required String id,
     required String title,
     this.lastMessagePreview = const Value.absent(),
-    required DateTime createdAt,
-    required DateTime updatedAt,
+    required int createdAt,
+    required int updatedAt,
     this.isDeleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -353,8 +355,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     Expression<String>? id,
     Expression<String>? title,
     Expression<String>? lastMessagePreview,
-    Expression<DateTime>? createdAt,
-    Expression<DateTime>? updatedAt,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
     Expression<bool>? isDeleted,
     Expression<int>? rowid,
   }) {
@@ -374,8 +376,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     Value<String>? id,
     Value<String>? title,
     Value<String?>? lastMessagePreview,
-    Value<DateTime>? createdAt,
-    Value<DateTime>? updatedAt,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
     Value<bool>? isDeleted,
     Value<int>? rowid,
   }) {
@@ -403,10 +405,10 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
       map['last_message_preview'] = Variable<String>(lastMessagePreview.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (updatedAt.present) {
-      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+      map['updated_at'] = Variable<int>(updatedAt.value);
     }
     if (isDeleted.present) {
       map['is_deleted'] = Variable<bool>(isDeleted.value);
@@ -505,11 +507,11 @@ class $MessagesTable extends Messages
     'createdAt',
   );
   @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
     aliasedName,
     false,
-    type: DriftSqlType.dateTime,
+    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   @override
@@ -625,7 +627,7 @@ class $MessagesTable extends Messages
         data['${effectivePrefix}failure_code'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
+        DriftSqlType.int,
         data['${effectivePrefix}created_at'],
       )!,
     );
@@ -644,7 +646,9 @@ class MessageRow extends DataClass implements Insertable<MessageRow> {
   final String content;
   final String status;
   final String? failureCode;
-  final DateTime createdAt;
+
+  /// Epoch milliseconds (UTC).
+  final int createdAt;
   const MessageRow({
     required this.id,
     required this.conversationId,
@@ -665,7 +669,7 @@ class MessageRow extends DataClass implements Insertable<MessageRow> {
     if (!nullToAbsent || failureCode != null) {
       map['failure_code'] = Variable<String>(failureCode);
     }
-    map['created_at'] = Variable<DateTime>(createdAt);
+    map['created_at'] = Variable<int>(createdAt);
     return map;
   }
 
@@ -695,7 +699,7 @@ class MessageRow extends DataClass implements Insertable<MessageRow> {
       content: serializer.fromJson<String>(json['content']),
       status: serializer.fromJson<String>(json['status']),
       failureCode: serializer.fromJson<String?>(json['failureCode']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
     );
   }
   @override
@@ -708,7 +712,7 @@ class MessageRow extends DataClass implements Insertable<MessageRow> {
       'content': serializer.toJson<String>(content),
       'status': serializer.toJson<String>(status),
       'failureCode': serializer.toJson<String?>(failureCode),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'createdAt': serializer.toJson<int>(createdAt),
     };
   }
 
@@ -719,7 +723,7 @@ class MessageRow extends DataClass implements Insertable<MessageRow> {
     String? content,
     String? status,
     Value<String?> failureCode = const Value.absent(),
-    DateTime? createdAt,
+    int? createdAt,
   }) => MessageRow(
     id: id ?? this.id,
     conversationId: conversationId ?? this.conversationId,
@@ -789,7 +793,7 @@ class MessagesCompanion extends UpdateCompanion<MessageRow> {
   final Value<String> content;
   final Value<String> status;
   final Value<String?> failureCode;
-  final Value<DateTime> createdAt;
+  final Value<int> createdAt;
   final Value<int> rowid;
   const MessagesCompanion({
     this.id = const Value.absent(),
@@ -808,7 +812,7 @@ class MessagesCompanion extends UpdateCompanion<MessageRow> {
     required String content,
     required String status,
     this.failureCode = const Value.absent(),
-    required DateTime createdAt,
+    required int createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        conversationId = Value(conversationId),
@@ -823,7 +827,7 @@ class MessagesCompanion extends UpdateCompanion<MessageRow> {
     Expression<String>? content,
     Expression<String>? status,
     Expression<String>? failureCode,
-    Expression<DateTime>? createdAt,
+    Expression<int>? createdAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -845,7 +849,7 @@ class MessagesCompanion extends UpdateCompanion<MessageRow> {
     Value<String>? content,
     Value<String>? status,
     Value<String?>? failureCode,
-    Value<DateTime>? createdAt,
+    Value<int>? createdAt,
     Value<int>? rowid,
   }) {
     return MessagesCompanion(
@@ -882,7 +886,7 @@ class MessagesCompanion extends UpdateCompanion<MessageRow> {
       map['failure_code'] = Variable<String>(failureCode.value);
     }
     if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
+      map['created_at'] = Variable<int>(createdAt.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -1151,8 +1155,8 @@ typedef $$ConversationsTableCreateCompanionBuilder =
       required String id,
       required String title,
       Value<String?> lastMessagePreview,
-      required DateTime createdAt,
-      required DateTime updatedAt,
+      required int createdAt,
+      required int updatedAt,
       Value<bool> isDeleted,
       Value<int> rowid,
     });
@@ -1161,8 +1165,8 @@ typedef $$ConversationsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> title,
       Value<String?> lastMessagePreview,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
+      Value<int> createdAt,
+      Value<int> updatedAt,
       Value<bool> isDeleted,
       Value<int> rowid,
     });
@@ -1219,12 +1223,12 @@ class $$ConversationsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+  ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -1284,12 +1288,12 @@ class $$ConversationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -1320,10 +1324,10 @@ class $$ConversationsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<DateTime> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
+  GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   GeneratedColumn<bool> get isDeleted =>
@@ -1386,8 +1390,8 @@ class $$ConversationsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> lastMessagePreview = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ConversationsCompanion(
@@ -1404,8 +1408,8 @@ class $$ConversationsTableTableManager
                 required String id,
                 required String title,
                 Value<String?> lastMessagePreview = const Value.absent(),
-                required DateTime createdAt,
-                required DateTime updatedAt,
+                required int createdAt,
+                required int updatedAt,
                 Value<bool> isDeleted = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ConversationsCompanion.insert(
@@ -1481,7 +1485,7 @@ typedef $$MessagesTableCreateCompanionBuilder = MessagesCompanion Function({
   required String content,
   required String status,
   Value<String?> failureCode,
-  required DateTime createdAt,
+  required int createdAt,
   Value<int> rowid,
 });
 typedef $$MessagesTableUpdateCompanionBuilder = MessagesCompanion Function({
@@ -1491,7 +1495,7 @@ typedef $$MessagesTableUpdateCompanionBuilder = MessagesCompanion Function({
   Value<String> content,
   Value<String> status,
   Value<String?> failureCode,
-  Value<DateTime> createdAt,
+  Value<int> createdAt,
   Value<int> rowid,
 });
 
@@ -1552,7 +1556,7 @@ class $$MessagesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+  ColumnFilters<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
@@ -1615,7 +1619,7 @@ class $$MessagesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+  ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
@@ -1670,7 +1674,7 @@ class $$MessagesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<DateTime> get createdAt =>
+  GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
   $$ConversationsTableAnnotationComposer get conversationId {
@@ -1731,7 +1735,7 @@ class $$MessagesTableTableManager
                 Value<String> content = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String?> failureCode = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MessagesCompanion(
                 id: id,
@@ -1751,7 +1755,7 @@ class $$MessagesTableTableManager
                 required String content,
                 required String status,
                 Value<String?> failureCode = const Value.absent(),
-                required DateTime createdAt,
+                required int createdAt,
                 Value<int> rowid = const Value.absent(),
               }) => MessagesCompanion.insert(
                 id: id,

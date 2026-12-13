@@ -8,8 +8,9 @@ class Conversations extends Table {
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get lastMessagePreview => text().nullable()();
-  DateTimeColumn get createdAt => dateTime()();
-  DateTimeColumn get updatedAt => dateTime()();
+  /// Epoch milliseconds (UTC). Integers keep sub-second ordering exact.
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
 
   /// Soft-delete flag so deletes can be undone. Rows with this set are
   /// purged when the undo window closes and again on app start.
@@ -29,7 +30,9 @@ class Messages extends Table {
   TextColumn get content => text()();
   TextColumn get status => text()();
   TextColumn get failureCode => text().nullable()();
-  DateTimeColumn get createdAt => dateTime()();
+
+  /// Epoch milliseconds (UTC).
+  IntColumn get createdAt => integer()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
