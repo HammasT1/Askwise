@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../config/app_constants.dart';
 import '../theme/tokens.dart';
-import '../utils/ids.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/glass_container.dart';
 import 'routes.dart';
@@ -47,24 +46,11 @@ class AppShell extends StatelessWidget {
                 onDestinationSelected: _go,
                 labelType: NavigationRailLabelType.all,
                 groupAlignment: -0.85,
-                leading: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
-                  child: Column(
-                    children: [
-                      const BrandMark(size: 40),
-                      const SizedBox(height: Spacing.lg),
-                      Tooltip(
-                        message: 'New chat',
-                        child: FloatingActionButton.small(
-                          heroTag: null,
-                          elevation: 0,
-                          onPressed: () =>
-                              context.go(Routes.chat(generateId())),
-                          child: const Icon(Icons.edit_square),
-                        ),
-                      ),
-                    ],
-                  ),
+                // New chats start from the conversation list's header, so
+                // the rail only carries the brand mark and destinations.
+                leading: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: Spacing.sm),
+                  child: BrandMark(size: 40),
                 ),
                 destinations: [
                   for (final d in _destinations)

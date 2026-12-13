@@ -166,10 +166,25 @@ void main() {
     expect(find.text('chat c2'), findsOneWidget);
   });
 
-  testWidgets('empty state when there are no conversations', (tester) async {
+  testWidgets('empty state offers a start button on phones', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     repo = FakeConversationRepository();
     await pumpPane(tester);
     expect(find.text('No conversations yet'), findsOneWidget);
     expect(find.text('Start a chat'), findsOneWidget);
+  });
+
+  testWidgets('empty state has no start button in two-pane mode', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    repo = FakeConversationRepository();
+    await pumpPane(tester);
+    expect(find.text('No conversations yet'), findsOneWidget);
+    expect(find.text('Start a chat'), findsNothing);
   });
 }

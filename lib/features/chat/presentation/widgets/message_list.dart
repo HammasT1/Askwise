@@ -5,10 +5,10 @@ import '../../../../core/config/app_constants.dart';
 import '../../../../core/theme/chat_colors.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/utils/date_format.dart';
+import '../../../../core/widgets/brand_mark.dart';
 import '../../../../core/widgets/motion.dart';
 import '../../../../core/widgets/staggered_entrance.dart';
 import '../../domain/entities/chat_message.dart';
-import '../../../../core/widgets/brand_mark.dart';
 import 'message_bubble.dart';
 import 'streaming_indicators.dart';
 

@@ -244,15 +244,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: Spacing.lg),
-                    _ModelPicker(
-                      current: settings.model,
-                      customController: _customModel,
-                      onSelected: (id) => _run(
-                        () => _controller.setModel(id),
-                        success: 'Model set to $id',
+                    // Demo replies ignore the model, so the picker only
+                    // appears for a real provider.
+                    if (settings.providerKind ==
+                        AiProviderKind.openAiCompatible) ...[
+                      const SizedBox(height: Spacing.lg),
+                      _ModelPicker(
+                        current: settings.model,
+                        customController: _customModel,
+                        onSelected: (id) => _run(
+                          () => _controller.setModel(id),
+                          success: 'Model set to $id',
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
                 SettingsSection(
