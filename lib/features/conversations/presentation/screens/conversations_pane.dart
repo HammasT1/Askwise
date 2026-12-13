@@ -178,11 +178,14 @@ class _ConversationsPaneState extends ConsumerState<ConversationsPane> {
               icon: Icons.forum_outlined,
               title: 'No conversations yet',
               message: 'Start a new chat and it will show up here.',
-              action: GradientButton(
-                onPressed: _newChat,
-                icon: Icons.add_rounded,
-                label: 'Start a chat',
-              ),
+              // In two-pane mode the detail pane already offers this.
+              action: isTwoPane(context)
+                  ? null
+                  : GradientButton(
+                      onPressed: _newChat,
+                      icon: Icons.add_rounded,
+                      label: 'Start a chat',
+                    ),
             )
           : EmptyState(
               icon: Icons.search_off_rounded,

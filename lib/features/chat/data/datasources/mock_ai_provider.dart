@@ -217,7 +217,7 @@ A few extra tips:
 
   static String _essayAnswer(String topic, int turn) =>
       '''
-${turn > 2 ? 'Building on what we discussed, ' : ''}here's how I'd think about **$topic**.
+${turn > 2 ? "Building on what we discussed, here's" : "Here's"} how I'd think about **$topic**.
 
 ### The short answer
 It depends on your constraints, but a good default is to start simple, measure, and only add complexity when the data asks for it.

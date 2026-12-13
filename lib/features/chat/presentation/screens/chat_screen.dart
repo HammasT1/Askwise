@@ -119,6 +119,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       appBar: ChatAppBar(
         conversationId: widget.conversationId,
         title: title,
+        avatarLabel: conversation?.title ?? '',
         subtitle: subtitle,
         showBack: !isTwoPane(context),
         onBack: _back,
@@ -208,6 +209,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         actionsFor: (m) => _actionsFor(state, m),
         topInset: topInset,
         bottomInset: _composerHeight,
+        showPendingReply:
+            state.isGenerating &&
+            (state.messages.isEmpty || state.messages.last.isUser),
       ),
     );
   }

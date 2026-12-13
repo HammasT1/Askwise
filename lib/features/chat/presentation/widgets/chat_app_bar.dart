@@ -10,6 +10,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.conversationId,
     required this.title,
+    this.avatarLabel,
     required this.subtitle,
     required this.showBack,
     required this.onBack,
@@ -19,6 +20,9 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final String conversationId;
   final String title;
+
+  /// Text for the avatar initial; empty shows a neutral chat icon.
+  final String? avatarLabel;
   final String subtitle;
   final bool showBack;
   final VoidCallback onBack;
@@ -47,7 +51,11 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 )
               else
                 const SizedBox(width: Spacing.md),
-              ConversationAvatar(id: conversationId, title: title, size: 36),
+              ConversationAvatar(
+                id: conversationId,
+                title: avatarLabel ?? title,
+                size: 36,
+              ),
               const SizedBox(width: Spacing.sm),
               Expanded(
                 child: Column(

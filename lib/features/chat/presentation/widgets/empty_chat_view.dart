@@ -135,7 +135,11 @@ class _SuggestionCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: Padding(
+          child: Container(
+            // Room for two lines of prompt, scaled with the text size.
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.textScalerOf(context).scale(40) + 34,
+            ),
             padding: const EdgeInsets.all(Spacing.md),
             child: Row(
               children: [

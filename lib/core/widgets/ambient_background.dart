@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/chat_colors.dart';
@@ -7,42 +9,55 @@ import 'motion.dart';
 
 /// Slowly drifting, blurred color blobs behind the empty/home screens.
 ///
-/// Cost: one AnimationController, three radial-gradient circles per frame,
-/// painted in its own RepaintBoundary with `repaint:` wired to the
-/// animation, so nothing else rebuilds. Stops when reduce-motion is on and
-/// pauses automatically with TickerMode when offscreen.
+/// Kept deliberately cheap:
+/// * the blobs move slowly (one 24 s cycle), so the phase advances ~15
+///   times per second from a timer instead of every vsync; frames are only
+///   produced when it changes, and scrolling or other animations still run
+///   at the display's full rate;
+/// * painting happens in its own RepaintBoundary driven by a listenable,
+///   so nothing else rebuilds or repaints;
+/// * it stops offscreen (TickerMode) and when reduce-motion is on.
 class AmbientBackground extends StatefulWidget {
   const AmbientBackground({super.key, this.child, this.intensity = 1});
 
   final Widget? child;
   final double intensity;
 
+  static const Duration cycle = Duration(seconds: 24);
+  static const Duration frameInterval = Duration(milliseconds: 66);
+
   @override
   State<AmbientBackground> createState() => _AmbientBackgroundState();
 }
 
-class _AmbientBackgroundState extends State<AmbientBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 24),
-  );
+class _AmbientBackgroundState extends State<AmbientBackground> {
+  final ValueNotifier<double> _phase = ValueNotifier(0.25);
+  final Stopwatch _clock = Stopwatch();
+  Timer? _timer;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (reduceMotion(context)) {
-      _controller
-        ..stop()
-        ..value = 0.25;
-    } else if (!_controller.isAnimating) {
-      _controller.repeat();
+    final animate =
+        TickerMode.valuesOf(context).enabled && !reduceMotion(context);
+    if (animate && _timer == null) {
+      _clock.start();
+      _timer = Timer.periodic(AmbientBackground.frameInterval, (_) {
+        _phase.value =
+            0.25 +
+            _clock.elapsedMicroseconds / AmbientBackground.cycle.inMicroseconds;
+      });
+    } else if (!animate) {
+      _clock.stop();
+      _timer?.cancel();
+      _timer = null;
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _timer?.cancel();
+    _phase.dispose();
     super.dispose();
   }
 
@@ -54,7 +69,7 @@ class _AmbientBackgroundState extends State<AmbientBackground>
         child: RepaintBoundary(
           child: CustomPaint(
             painter: AmbientPainter(
-              animation: _controller,
+              animation: _phase,
               colors: ChatColors.of(context).ambientBlobs,
               intensity: widget.intensity,
             ),
@@ -73,7 +88,8 @@ class AmbientPainter extends CustomPainter {
     this.intensity = 1,
   }) : super(repaint: animation);
 
-  final Animation<double> animation;
+  /// Cycle phase; whole numbers are full cycles.
+  final ValueListenable<double> animation;
   final List<Color> colors;
   final double intensity;
 

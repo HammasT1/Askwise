@@ -8,7 +8,9 @@ import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/motion.dart';
 import '../../../../core/widgets/staggered_entrance.dart';
 import '../../domain/entities/chat_message.dart';
+import '../../../../core/widgets/brand_mark.dart';
 import 'message_bubble.dart';
+import 'streaming_indicators.dart';
 
 typedef MessageActionsBuilder = MessageActions Function(ChatMessage message);
 
@@ -24,7 +26,12 @@ class MessageList extends StatefulWidget {
     required this.actionsFor,
     this.topInset = 0,
     this.bottomInset = 0,
+    this.showPendingReply = false,
   });
+
+  /// Shows a typing bubble after the last message while a reply is being
+  /// set up but hasn't produced its first snapshot yet.
+  final bool showPendingReply;
 
   final List<ChatMessage> messages;
   final MessageActionsBuilder actionsFor;
@@ -63,6 +70,8 @@ class MessageListState extends State<MessageList> {
     final old = oldWidget.messages;
     final now = widget.messages;
     final added = now.length != old.length;
+    final pendingChanged =
+        widget.showPendingReply != oldWidget.showPendingReply;
     final grew =
         now.isNotEmpty &&
         old.isNotEmpty &&
@@ -72,7 +81,10 @@ class MessageListState extends State<MessageList> {
     // Sending a message always brings the user back to the bottom.
     if (added && now.isNotEmpty && now.last.isUser) _followBottom = true;
 
-    if ((added || grew || widget.bottomInset != oldWidget.bottomInset) &&
+    if ((added ||
+            grew ||
+            pendingChanged ||
+            widget.bottomInset != oldWidget.bottomInset) &&
         _followBottom) {
       _scheduleScrollToBottom(animate: added);
     }
@@ -183,6 +195,8 @@ class MessageListState extends State<MessageList> {
                       ),
                     ],
                   ),
+                if (widget.showPendingReply)
+                  const SliverToBoxAdapter(child: _PendingReply()),
                 SliverToBoxAdapter(
                   child: SizedBox(height: widget.bottomInset + Spacing.md),
                 ),
@@ -295,4 +309,44 @@ class _DayHeader extends SliverPersistentHeaderDelegate {
   @override
   bool shouldRebuild(_DayHeader oldDelegate) =>
       label != oldDelegate.label || extent != oldDelegate.extent;
+}
+
+class _PendingReply extends StatelessWidget {
+  const _PendingReply();
+
+  @override
+  Widget build(BuildContext context) {
+    final chat = ChatColors.of(context);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppConstants.maxChatContentWidth,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Spacing.md,
+            vertical: Spacing.xs,
+          ),
+          child: Row(
+            children: [
+              const ExcludeSemantics(child: BrandMark(size: 30)),
+              const SizedBox(width: Spacing.sm),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Spacing.md,
+                  vertical: Spacing.sm,
+                ),
+                decoration: BoxDecoration(
+                  color: chat.assistantBubble,
+                  border: Border.all(color: chat.assistantBubbleBorder),
+                  borderRadius: Radii.lgAll,
+                ),
+                child: const TypingIndicator(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
