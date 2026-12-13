@@ -23,12 +23,18 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  late final TextEditingController _baseUrl = TextEditingController(
-    text: ref.read(settingsControllerProvider).baseUrl,
-  );
+  late final TextEditingController _baseUrl;
   String? _error;
   bool _busy = false;
   bool _showAdvanced = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _baseUrl = TextEditingController(
+      text: ref.read(settingsControllerProvider).baseUrl,
+    );
+  }
 
   @override
   void dispose() {

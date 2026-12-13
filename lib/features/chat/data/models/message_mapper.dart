@@ -11,7 +11,7 @@ extension MessageRowMapper on MessageRow {
     conversationId: conversationId,
     role: MessageRole.fromName(role),
     content: content,
-    createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt, isUtc: true),
+    createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
     // A message left "streaming" means the app quit mid-reply; show it as
     // stopped so the user can regenerate.
     status: switch (MessageStatus.fromName(status)) {

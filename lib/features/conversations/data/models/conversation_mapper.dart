@@ -6,7 +6,7 @@ extension ConversationRowMapper on ConversationRow {
     id: id,
     title: title,
     lastMessagePreview: lastMessagePreview,
-    createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt, isUtc: true),
-    updatedAt: DateTime.fromMillisecondsSinceEpoch(updatedAt, isUtc: true),
+    createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
+    updatedAt: DateTime.fromMillisecondsSinceEpoch(updatedAt),
   );
 }

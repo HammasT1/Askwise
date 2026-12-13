@@ -29,9 +29,7 @@ class ConversationsPane extends ConsumerStatefulWidget {
 }
 
 class _ConversationsPaneState extends ConsumerState<ConversationsPane> {
-  late final TextEditingController _search = TextEditingController(
-    text: ref.read(conversationSearchProvider),
-  );
+  late final TextEditingController _search;
   final Debouncer _debouncer = Debouncer(AppConstants.searchDebounce);
 
   /// Entrance animation runs once per screen, on the first loaded list.
@@ -40,6 +38,12 @@ class _ConversationsPaneState extends ConsumerState<ConversationsPane> {
   /// Ids swiped away but not yet gone from the stream; hiding them avoids
   /// a frame where Dismissible is still in the tree.
   final Set<String> _hidden = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _search = TextEditingController(text: ref.read(conversationSearchProvider));
+  }
 
   @override
   void dispose() {

@@ -22,18 +22,22 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final GlobalKey<ApiKeyFieldState> _keyField = GlobalKey();
-  late final TextEditingController _baseUrl = TextEditingController(
-    text: ref.read(settingsControllerProvider).baseUrl,
-  );
-  late final TextEditingController _customModel = TextEditingController(
-    text: ref.read(settingsControllerProvider).model,
-  );
+  late final TextEditingController _baseUrl;
+  late final TextEditingController _customModel;
   String? _keyError;
   String? _urlError;
   bool _busy = false;
 
   SettingsController get _controller =>
       ref.read(settingsControllerProvider.notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    final settings = ref.read(settingsControllerProvider);
+    _baseUrl = TextEditingController(text: settings.baseUrl);
+    _customModel = TextEditingController(text: settings.model);
+  }
 
   @override
   void dispose() {

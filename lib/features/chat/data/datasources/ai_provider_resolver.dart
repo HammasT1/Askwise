@@ -12,7 +12,7 @@ typedef AiProviderFactory = AiProvider Function(AiConfig config);
 
 /// Picks the [AiProvider] for the current settings, reusing the instance
 /// (and its HTTP connection pool) until the configuration changes.
-final class AiProviderResolver {
+class AiProviderResolver {
   AiProviderResolver({
     required this._loadConfig,
     this._factory = defaultFactory,

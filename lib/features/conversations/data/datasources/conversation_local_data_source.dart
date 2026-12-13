@@ -3,7 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../../core/database/app_database.dart';
 
 /// Drift access for conversations.
-final class ConversationLocalDataSource {
+class ConversationLocalDataSource {
   const ConversationLocalDataSource(this._db);
 
   final AppDatabase _db;

@@ -38,9 +38,12 @@ abstract final class TitleGenerator {
 
   /// Short single-line preview for list rows.
   static String preview(String message, {int maxLength = 120}) {
+    // Placeholder survives markdown stripping, then becomes "[code]".
+    const marker = '\u0000';
     final text = message
-        .replaceAll(_codeFence, ' [code] ')
+        .replaceAll(_codeFence, ' $marker ')
         .replaceAll(_markdown, '')
+        .replaceAll(marker, '[code]')
         .replaceAll(_spaces, ' ')
         .trim();
     return text.length <= maxLength
