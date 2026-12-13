@@ -7,7 +7,6 @@ import 'package:askwise_ai/features/chat/domain/chat_providers.dart';
 import 'package:askwise_ai/features/chat/presentation/controllers/chat_controller.dart';
 import 'package:askwise_ai/features/conversations/domain/conversation_providers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'fakes.dart';

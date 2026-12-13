@@ -202,9 +202,8 @@ class FakeChatRepository implements ChatRepository {
   }) {
     requestedHistories.add(history);
     if (!manualReplies) return Stream.fromIterable(script);
-    final controller = StreamController<ReplyEvent>();
-    _live = controller;
-    return controller.stream;
+    _live = StreamController<ReplyEvent>();
+    return _live!.stream;
   }
 
   bool get hasLiveReply => _live != null && !_live!.isClosed;

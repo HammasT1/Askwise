@@ -36,12 +36,14 @@ class ChatController extends _$ChatController {
         .watch(getMessagesUseCaseProvider)(conversationId)
         .listen(_onMessages);
 
+    // Ref can't be used inside onDispose, so capture what cleanup needs.
+    final cancelReply = ref.read(cancelReplyUseCaseProvider);
     ref.onDispose(() {
       unawaited(_messagesSub?.cancel());
       unawaited(_replySub?.cancel());
       _throttle?.cancel();
       final id = _requestId;
-      if (id != null) ref.read(cancelReplyUseCaseProvider)(id);
+      if (id != null) cancelReply(id);
     });
     return ChatState(conversationId: conversationId);
   }
@@ -110,19 +112,11 @@ class ChatController extends _$ChatController {
   void _onMessages(Result<List<ChatMessage>> result) {
     switch (result) {
       case Ok(:final value):
-        var overlay = state.overlay;
-        // Drop the overlay once the database has the final version.
-        if (overlay != null && !state.isGenerating) {
-          final stored = value.where((m) => m.id == overlay!.id).firstOrNull;
-          if (stored != null &&
-              stored.status == overlay.status &&
-              stored.content == overlay.content) {
-            overlay = null;
-          }
-        }
         state = state.copyWith(
           persisted: value,
-          overlay: overlay,
+          overlay: state.isGenerating
+              ? state.overlay
+              : _reconcile(state.overlay, value),
           isLoading: false,
         );
       case Err(:final failure):
@@ -161,10 +155,30 @@ class ChatController extends _$ChatController {
       _throttle = Timer(ref.read(streamThrottleProvider), _flushPending);
       return;
     }
-    // Terminal snapshot: show immediately.
+    // Terminal snapshot: show immediately. It is already persisted, so the
+    // database may have caught up before this arrives.
     _throttle?.cancel();
     _pending = null;
-    state = state.copyWith(overlay: message, isGenerating: false);
+    state = state.copyWith(
+      overlay: _reconcile(message, state.persisted),
+      isGenerating: false,
+    );
+  }
+
+  /// Returns [overlay] while the database still lags behind it. The overlay
+  /// is dropped once [persisted] holds the same version, or no longer holds
+  /// the message at all (finished replies are saved before they are
+  /// emitted, so a missing row means it was deleted, e.g. by regenerate).
+  static ChatMessage? _reconcile(
+    ChatMessage? overlay,
+    List<ChatMessage> persisted,
+  ) {
+    if (overlay == null) return null;
+    final stored = persisted.where((m) => m.id == overlay.id).firstOrNull;
+    if (stored == null) return null;
+    final caughtUp =
+        stored.status == overlay.status && stored.content == overlay.content;
+    return caughtUp ? null : overlay;
   }
 
   void _flushPending() {

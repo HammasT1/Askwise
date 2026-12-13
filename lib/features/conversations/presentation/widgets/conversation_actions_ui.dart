@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/routing/routes.dart';
+import '../../../../core/utils/haptics.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/conversation.dart';
 import '../controllers/conversations_controller.dart';
@@ -60,6 +60,9 @@ abstract final class ConversationActionsUi {
               overflow: TextOverflow.ellipsis,
             ),
             duration: const Duration(seconds: 5),
+            // Action snackbars persist by default; this one must time out
+            // so the delete gets committed.
+            persist: false,
             action: SnackBarAction(
               label: 'Undo',
               onPressed: () => actions.undoDelete(conversation.id),
@@ -78,8 +81,7 @@ abstract final class ConversationActionsUi {
     Conversation conversation, {
     String? openConversationId,
   }) async {
-    await HapticFeedback.mediumImpact();
-    if (!context.mounted) return;
+    Haptics.medium();
     final choice = await showModalBottomSheet<_MenuChoice>(
       context: context,
       useRootNavigator: true,

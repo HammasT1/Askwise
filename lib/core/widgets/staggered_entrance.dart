@@ -30,26 +30,30 @@ class StaggeredEntrance extends StatefulWidget {
 
 class _StaggeredEntranceState extends State<StaggeredEntrance>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: Durations2.slow,
-  );
-  late final Animation<double> _curve = CurvedAnimation(
-    parent: _controller,
-    curve: Curves2.emphasized,
-  );
+  late final AnimationController _controller;
+  late final Animation<double> _curve;
 
   @override
   void initState() {
     super.initState();
-    if (!widget.animate) {
-      _controller.value = 1;
-      return;
-    }
+    // The stagger delay is the leading part of one controller run (via an
+    // Interval), so no timers outlive the widget.
     final delay = widget.step * widget.index.clamp(0, widget.maxStaggered);
-    Future<void>.delayed(delay, () {
-      if (mounted) _controller.forward();
-    });
+    final total = delay + Durations2.slow;
+    _controller = AnimationController(vsync: this, duration: total);
+    _curve = CurvedAnimation(
+      parent: _controller,
+      curve: Interval(
+        delay.inMicroseconds / total.inMicroseconds,
+        1,
+        curve: Curves2.emphasized,
+      ),
+    );
+    if (widget.animate) {
+      _controller.forward();
+    } else {
+      _controller.value = 1;
+    }
   }
 
   @override

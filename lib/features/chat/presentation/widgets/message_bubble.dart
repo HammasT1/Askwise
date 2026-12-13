@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/theme/chat_colors.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/utils/date_format.dart';
+import '../../../../core/utils/haptics.dart';
 import '../../../../core/widgets/brand_mark.dart';
 import '../../../../core/widgets/state_views.dart';
 import '../../domain/entities/chat_message.dart';
@@ -30,8 +30,7 @@ class MessageBubble extends StatelessWidget {
   final MessageActions actions;
 
   Future<void> _showMenu(BuildContext context) async {
-    await HapticFeedback.mediumImpact();
-    if (!context.mounted) return;
+    Haptics.medium();
     await showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,

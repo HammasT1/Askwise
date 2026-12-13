@@ -63,15 +63,13 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
-                    AnimatedSwitcher(
-                      duration: Durations2.fast,
-                      child: Text(
-                        subtitle,
-                        key: ValueKey(subtitle),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelSmall,
-                      ),
+                    // Plain Text: a keyed AnimatedSwitcher breaks when the
+                    // subtitle flips back within its transition.
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall,
                     ),
                   ],
                 ),

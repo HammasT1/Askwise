@@ -5,6 +5,7 @@ import 'package:askwise_ai/core/error/failure.dart';
 import 'package:askwise_ai/core/error/result.dart';
 import 'package:askwise_ai/features/chat/data/datasources/mock_ai_provider.dart';
 import 'package:askwise_ai/features/chat/data/models/message_mapper.dart';
+import 'package:askwise_ai/features/chat/data/models/openai_dtos.dart';
 import 'package:askwise_ai/features/chat/data/repositories/chat_repository_impl.dart';
 import 'package:askwise_ai/features/chat/domain/entities/chat_chunk.dart';
 import 'package:askwise_ai/features/chat/domain/entities/chat_message.dart';
@@ -135,7 +136,7 @@ void main() {
       final sent = verify(() => provider.streamCompletion(captureAny(), any()))
           .captured
           .single;
-      expect((sent as dynamic).messages.single.content, 'hello');
+      expect((sent as ChatRequest).messages.single.content, 'hello');
     });
 
     test('maps provider errors to ReplyFailed', () async {
@@ -184,7 +185,7 @@ void main() {
                 firstTokenDelay: Duration.zero,
                 tokenDelay: const Duration(milliseconds: 2),
               ).streamCompletion(
-                inv.positionalArguments[0] as dynamic,
+                inv.positionalArguments[0] as ChatRequest,
                 inv.positionalArguments[1] as CancelToken,
               ),
         );

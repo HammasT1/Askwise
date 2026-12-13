@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'haptics.dart';
+
 abstract final class ClipboardHelper {
   /// Copies [text], gives a light haptic tick and confirms with a snackbar.
   static Future<void> copy(
@@ -10,7 +12,7 @@ abstract final class ClipboardHelper {
   }) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     await Clipboard.setData(ClipboardData(text: text));
-    await HapticFeedback.selectionClick();
+    Haptics.selection();
     messenger
       ?..hideCurrentSnackBar()
       ..showSnackBar(
