@@ -10,10 +10,9 @@ final class ChatLocalDataSource {
 
   SimpleSelectStatement<$MessagesTable, MessageRow> _byConversation(
     String conversationId,
-  ) =>
-      _db.select(_db.messages)
-        ..where((m) => m.conversationId.equals(conversationId))
-        ..orderBy([(m) => OrderingTerm.asc(m.createdAt)]);
+  ) => _db.select(_db.messages)
+    ..where((m) => m.conversationId.equals(conversationId))
+    ..orderBy([(m) => OrderingTerm.asc(m.createdAt)]);
 
   Stream<List<MessageRow>> watchMessages(String conversationId) =>
       _byConversation(conversationId).watch();

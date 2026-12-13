@@ -29,8 +29,7 @@ final class PlatformSecureStore implements SecureStore {
 /// Volatile store for tests and as a fallback when the platform store is
 /// unavailable (e.g. Linux without a keyring daemon).
 final class InMemorySecureStore implements SecureStore {
-  InMemorySecureStore([Map<String, String>? initial])
-    : _values = {...?initial};
+  InMemorySecureStore([Map<String, String>? initial]) : _values = {...?initial};
 
   final Map<String, String> _values;
 

@@ -9,10 +9,7 @@ import '../datasources/settings_local_data_source.dart';
 typedef ModelLister = Future<List<ModelInfo>> Function();
 
 final class SettingsRepositoryImpl implements SettingsRepository {
-  SettingsRepositoryImpl({
-    required this._local,
-    required this._listModels,
-  });
+  SettingsRepositoryImpl({required this._local, required this._listModels});
 
   final SettingsLocalDataSource _local;
   final ModelLister _listModels;
@@ -29,9 +26,7 @@ final class SettingsRepositoryImpl implements SettingsRepository {
   Future<Result<AppSettings>> load() => Result.guard(() async {
     final values = await _local.readAll();
     final defaults = AppSettings.defaults();
-    final baseUrl = await _local.readSecret(
-      SettingsLocalDataSource.baseUrlKey,
-    );
+    final baseUrl = await _local.readSecret(SettingsLocalDataSource.baseUrlKey);
     final apiKey = await _local.readSecret(SettingsLocalDataSource.apiKeyKey);
     return AppSettings(
       themeMode: AppThemeMode.fromName(values[_themeKey]),

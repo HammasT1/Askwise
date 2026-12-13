@@ -12,10 +12,7 @@ import '../models/message_mapper.dart';
 import '../models/openai_dtos.dart';
 
 final class ChatRepositoryImpl implements ChatRepository {
-  ChatRepositoryImpl({
-    required this._local,
-    required this._resolver,
-  });
+  ChatRepositoryImpl({required this._local, required this._resolver});
 
   final ChatLocalDataSource _local;
   final AiProviderResolver _resolver;

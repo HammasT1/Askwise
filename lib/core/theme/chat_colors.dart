@@ -143,10 +143,7 @@ final class ChatColors extends ThemeExtension<ChatColors> {
       glassBlurSigma: lerpDouble(glassBlurSigma, other.glassBlurSigma, t)!,
       ambientBlobs: [
         for (var i = 0; i < ambientBlobs.length; i++)
-          c(
-            ambientBlobs[i],
-            other.ambientBlobs[i % other.ambientBlobs.length],
-          ),
+          c(ambientBlobs[i], other.ambientBlobs[i % other.ambientBlobs.length]),
       ],
       dangerSurface: c(dangerSurface, other.dangerSurface),
       onDangerSurface: c(onDangerSurface, other.onDangerSurface),

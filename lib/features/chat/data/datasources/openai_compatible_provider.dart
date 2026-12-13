@@ -78,9 +78,8 @@ final class OpenAiCompatibleProvider implements AiProvider {
   Future<List<ModelInfo>> listModels() async {
     final response = await _dio.get<Map<String, dynamic>>('/models');
     final list = ModelListDto.fromJson(response.data ?? const {});
-    return [
-      for (final m in list.data) ModelInfo(id: m.id, ownedBy: m.ownedBy),
-    ]..sort((a, b) => a.id.compareTo(b.id));
+    return [for (final m in list.data) ModelInfo(id: m.id, ownedBy: m.ownedBy)]
+      ..sort((a, b) => a.id.compareTo(b.id));
   }
 
   static AiStreamException _errorFrom(String data) {

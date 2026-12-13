@@ -8,6 +8,7 @@ class Conversations extends Table {
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get lastMessagePreview => text().nullable()();
+
   /// Epoch milliseconds (UTC). Integers keep sub-second ordering exact.
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();

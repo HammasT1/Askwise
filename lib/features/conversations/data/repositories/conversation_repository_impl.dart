@@ -87,13 +87,16 @@ final class ConversationRepositoryImpl implements ConversationRepository {
 
   @override
   Future<Result<Unit>> softDelete(String id) => _write(
-    () => _local.update(id, const ConversationsCompanion(isDeleted: Value(true))),
+    () =>
+        _local.update(id, const ConversationsCompanion(isDeleted: Value(true))),
   );
 
   @override
   Future<Result<Unit>> restore(String id) => _write(
-    () =>
-        _local.update(id, const ConversationsCompanion(isDeleted: Value(false))),
+    () => _local.update(
+      id,
+      const ConversationsCompanion(isDeleted: Value(false)),
+    ),
   );
 
   @override

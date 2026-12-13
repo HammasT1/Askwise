@@ -28,8 +28,10 @@ enum MessageStatus {
   /// Generation failed; see [ChatMessage.failureCode].
   error;
 
-  static MessageStatus fromName(String name) => MessageStatus.values
-      .firstWhere((s) => s.name == name, orElse: () => MessageStatus.complete);
+  static MessageStatus fromName(String name) => MessageStatus.values.firstWhere(
+    (s) => s.name == name,
+    orElse: () => MessageStatus.complete,
+  );
 }
 
 @freezed

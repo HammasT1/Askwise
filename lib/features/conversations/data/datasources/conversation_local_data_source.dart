@@ -53,15 +53,15 @@ final class ConversationLocalDataSource {
   Future<void> insert(ConversationsCompanion row) =>
       _db.into(_db.conversations).insert(row);
 
-  Future<int> update(String id, ConversationsCompanion changes) =>
-      (_db.update(_db.conversations)..where((c) => c.id.equals(id))).write(
-        changes,
-      );
+  Future<int> update(String id, ConversationsCompanion changes) => (_db.update(
+    _db.conversations,
+  )..where((c) => c.id.equals(id))).write(changes);
 
   Future<void> purgeDeleted({String? id}) => _db.transaction(() async {
     final doomed = _db.select(_db.conversations)
       ..where(
-        (c) => c.isDeleted & (id == null ? const Constant(true) : c.id.equals(id)),
+        (c) =>
+            c.isDeleted & (id == null ? const Constant(true) : c.id.equals(id)),
       );
     final ids = [for (final row in await doomed.get()) row.id];
     if (ids.isEmpty) return;

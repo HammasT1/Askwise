@@ -20,7 +20,9 @@ final class MockAiProvider implements AiProvider {
   });
 
   /// Instant provider for tests.
-  MockAiProvider.instant() : firstTokenDelay = Duration.zero, tokenDelay = Duration.zero;
+  MockAiProvider.instant()
+    : firstTokenDelay = Duration.zero,
+      tokenDelay = Duration.zero;
 
   final Duration firstTokenDelay;
   final Duration tokenDelay;
@@ -37,10 +39,12 @@ final class MockAiProvider implements AiProvider {
     ChatRequest request,
     CancelToken token,
   ) async* {
-    final prompt = request.messages.lastWhere(
-      (m) => m.role == 'user',
-      orElse: () => const ChatMessageDto(role: 'user', content: ''),
-    ).content;
+    final prompt = request.messages
+        .lastWhere(
+          (m) => m.role == 'user',
+          orElse: () => const ChatMessageDto(role: 'user', content: ''),
+        )
+        .content;
 
     await _wait(firstTokenDelay, token);
     if (token.isCancelled) return;
@@ -102,13 +106,28 @@ final class MockAiProvider implements AiProvider {
     final p = prompt.toLowerCase();
     final topic = _topic(prompt);
 
-    if (_hasAny(p, ['code', 'function', 'dart', 'flutter', 'implement', 'snippet'])) {
+    if (_hasAny(p, [
+      'code',
+      'function',
+      'dart',
+      'flutter',
+      'implement',
+      'snippet',
+    ])) {
       return _codeAnswer(topic);
     }
     if (_hasAny(p, ['compare', 'vs', 'versus', 'table', 'difference'])) {
       return _tableAnswer(topic);
     }
-    if (_hasAny(p, ['list', 'ideas', 'tips', 'steps', 'plan', 'how do i', 'how to'])) {
+    if (_hasAny(p, [
+      'list',
+      'ideas',
+      'tips',
+      'steps',
+      'plan',
+      'how do i',
+      'how to',
+    ])) {
       return _listAnswer(topic);
     }
     if (_hasAny(p, ['hello', 'hi ', 'hey']) || p.trim() == 'hi') {
@@ -130,7 +149,8 @@ final class MockAiProvider implements AiProvider {
     return clean.length > 60 ? '${clean.substring(0, 57)}…' : clean;
   }
 
-  static String _codeAnswer(String topic) => '''
+  static String _codeAnswer(String topic) =>
+      '''
 Here's a clean, idiomatic starting point for **$topic**.
 
 ```dart
@@ -167,7 +187,8 @@ TextField(
 
 > **Tip:** remember to call `dispose()` in your widget's `dispose` method to avoid leaking timers.''';
 
-  static String _tableAnswer(String topic) => '''
+  static String _tableAnswer(String topic) =>
+      '''
 Here's a quick comparison to frame **$topic**:
 
 | Aspect | Option A | Option B |
@@ -179,7 +200,8 @@ Here's a quick comparison to frame **$topic**:
 
 **Bottom line:** pick *Option A* when speed of delivery matters most, and *Option B* when you expect the codebase to grow and need stronger guarantees.''';
 
-  static String _listAnswer(String topic) => '''
+  static String _listAnswer(String topic) =>
+      '''
 Great question. Here's a practical plan for **$topic**:
 
 1. **Clarify the goal** — write one sentence describing what "done" looks like.
@@ -193,7 +215,8 @@ A few extra tips:
 - Timebox research to avoid analysis paralysis.
 - Celebrate small wins to keep momentum. 🎉''';
 
-  static String _essayAnswer(String topic, int turn) => '''
+  static String _essayAnswer(String topic, int turn) =>
+      '''
 ${turn > 2 ? 'Building on what we discussed, ' : ''}here's how I'd think about **$topic**.
 
 ### The short answer

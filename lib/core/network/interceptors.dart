@@ -34,7 +34,10 @@ final class RetryInterceptor extends Interceptor {
       return;
     }
 
-    final delay = policy.delayFor(attempt, retryAfter: policy.retryAfterOf(err));
+    final delay = policy.delayFor(
+      attempt,
+      retryAfter: policy.retryAfterOf(err),
+    );
     final token = options.cancelToken;
     await Future.any<void>([
       _sleep(delay),

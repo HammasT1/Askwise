@@ -19,8 +19,10 @@ abstract class ChatRequest with _$ChatRequest {
 
 @freezed
 abstract class ChatMessageDto with _$ChatMessageDto {
-  const factory ChatMessageDto({required String role, required String content}) =
-      _ChatMessageDto;
+  const factory ChatMessageDto({
+    required String role,
+    required String content,
+  }) = _ChatMessageDto;
 
   factory ChatMessageDto.fromJson(Map<String, dynamic> json) =>
       _$ChatMessageDtoFromJson(json);
