@@ -116,7 +116,7 @@ final class ChatControllerProvider
   }
 }
 
-String _$chatControllerHash() => r'aa9fc1448acf55a27bcb91a2eb53102baef6fb6b';
+String _$chatControllerHash() => r'dda2ce39c28c6b7fbcd3e6c754432aa652f0b00e';
 
 /// Per-conversation chat state and commands.
 ///

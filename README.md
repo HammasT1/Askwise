@@ -12,7 +12,9 @@ Streams replies from any OpenAI-compatible API, keeps your conversations on your
 ![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
 ![Riverpod](https://img.shields.io/badge/state-Riverpod%203-5B4BEA)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20·%20iOS%20·%20Web%20·%20Desktop-9333EA)
-![Tests](https://img.shields.io/badge/tests-167%20passing-2EA44F)
+[![CI](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml/badge.svg)](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-170%20passing-2EA44F)
+![Coverage](https://img.shields.io/badge/coverage%20%28domain%20%2B%20data%29-96%25-2EA44F)
 
 <br>
 
@@ -280,7 +282,7 @@ web/                           # includes sqlite3.wasm + drift_worker.js for dri
 ```bash
 flutter analyze                                   # strict analysis, zero issues
 dart format --output=none --set-exit-if-changed .  # formatting check
-flutter test                                      # 167 tests
+flutter test                                      # 170 tests
 flutter test --coverage                           # writes coverage/lcov.info
 ```
 
@@ -332,7 +334,6 @@ The app ships **without asset files** and uses system fonts and built-in icons. 
 - [ ] Image and file attachments (the button exists behind `ASKWISE_FF_ATTACHMENTS`)
 - [ ] Voice input (the button exists behind `ASKWISE_FF_VOICE`)
 - [ ] Open links in the browser (links are currently copied)
-- [ ] CI workflow: format check, analyze and test on every push
 - [ ] Verify iOS and macOS builds
 
 ---
