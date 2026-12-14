@@ -49,6 +49,12 @@ final class ChatRepositoryImpl implements ChatRepository {
         return unit;
       }, onError: _storage);
 
+  /// Startup repair: replies that were still streaming when the app last
+  /// exited become "stopped", so they can be regenerated. Must run before
+  /// any reply starts, since a live reply is also stored as streaming.
+  Future<Result<int>> recoverInterruptedReplies() =>
+      Result.guard(_local.stopInterruptedReplies, onError: _storage);
+
   @override
   Stream<ReplyEvent> streamReply({
     required String requestId,

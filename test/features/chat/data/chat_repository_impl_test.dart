@@ -63,12 +63,26 @@ void main() {
       expect(r.valueOrNull, [message]);
     });
 
-    test('rows left streaming are surfaced as stopped', () async {
+    test('a streaming row reads back as streaming (live reply)', () async {
       when(() => local.getMessages('c1'))
           .thenAnswer((_) async => [row(status: 'streaming')]);
       expect(
         (await repo.getMessages('c1')).valueOrNull!.single.status,
-        MessageStatus.stopped,
+        MessageStatus.streaming,
+      );
+    });
+
+    test('recoverInterruptedReplies reports rows changed', () async {
+      when(() => local.stopInterruptedReplies()).thenAnswer((_) async => 2);
+      expect((await repo.recoverInterruptedReplies()).valueOrNull, 2);
+    });
+
+    test('recoverInterruptedReplies maps storage errors', () async {
+      when(() => local.stopInterruptedReplies())
+          .thenThrow(Exception('disk full'));
+      expect(
+        (await repo.recoverInterruptedReplies()).failureOrNull,
+        isA<StorageFailure>(),
       );
     });
 

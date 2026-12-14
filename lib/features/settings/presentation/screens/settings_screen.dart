@@ -126,6 +126,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(settingsControllerProvider);
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final compactSegments = MediaQuery.sizeOf(context).width < 480;
 
     return Scaffold(
       body: SafeArea(
@@ -192,16 +193,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       'Switch to a real provider to chat with a model.',
                   children: [
                     SegmentedButton<AiProviderKind>(
-                      segments: const [
+                      // Phones drop the icons so "OpenAI-compatible" stays
+                      // on one line.
+                      segments: [
                         ButtonSegment(
                           value: AiProviderKind.mock,
-                          icon: Icon(Icons.science_outlined),
-                          label: Text('Demo'),
+                          icon: compactSegments
+                              ? null
+                              : const Icon(Icons.science_outlined),
+                          label: const Text('Demo'),
                         ),
                         ButtonSegment(
                           value: AiProviderKind.openAiCompatible,
-                          icon: Icon(Icons.cloud_outlined),
-                          label: Text('OpenAI-compatible'),
+                          icon: compactSegments
+                              ? null
+                              : const Icon(Icons.cloud_outlined),
+                          label: const Text('OpenAI-compatible'),
                         ),
                       ],
                       selected: {settings.providerKind},

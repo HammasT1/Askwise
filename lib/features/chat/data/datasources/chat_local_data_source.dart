@@ -23,6 +23,12 @@ class ChatLocalDataSource {
   Future<void> upsert(MessagesCompanion message) =>
       _db.into(_db.messages).insertOnConflictUpdate(message);
 
+  /// Marks replies left mid-stream (the app quit while generating) as
+  /// stopped. Returns how many rows changed.
+  Future<int> stopInterruptedReplies() =>
+      (_db.update(_db.messages)..where((m) => m.status.equals('streaming')))
+          .write(const MessagesCompanion(status: Value('stopped')));
+
   Future<void> deleteMessages(List<String> ids) =>
       (_db.delete(_db.messages)..where((m) => m.id.isIn(ids))).go();
 }

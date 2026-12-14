@@ -58,6 +58,30 @@ void main() {
       }
     }
 
+    test('startup recovery stops only interrupted replies', () async {
+      await seed('a', 'Alpha', 1);
+      ChatMessage reply(String id, MessageStatus status) => ChatMessage(
+        id: id,
+        conversationId: 'a',
+        role: MessageRole.assistant,
+        content: 'partial',
+        createdAt: testNow,
+        status: status,
+      );
+      await chat.saveMessage(reply('r1', MessageStatus.streaming));
+      await chat.saveMessage(reply('r2', MessageStatus.complete));
+
+      expect((await chat.recoverInterruptedReplies()).valueOrNull, 1);
+      final statuses = {
+        for (final m in (await chat.getMessages('a')).valueOrNull!)
+          m.id: m.status,
+      };
+      expect(statuses, {
+        'r1': MessageStatus.stopped,
+        'r2': MessageStatus.complete,
+      });
+    });
+
     test('lists newest first and round-trips fields', () async {
       await seed('a', 'Alpha', 1);
       await seed('b', 'Beta', 2);

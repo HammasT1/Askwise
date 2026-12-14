@@ -12,12 +12,10 @@ extension MessageRowMapper on MessageRow {
     role: MessageRole.fromName(role),
     content: content,
     createdAt: DateTime.fromMillisecondsSinceEpoch(createdAt),
-    // A message left "streaming" means the app quit mid-reply; show it as
-    // stopped so the user can regenerate.
-    status: switch (MessageStatus.fromName(status)) {
-      MessageStatus.streaming => MessageStatus.stopped,
-      final s => s,
-    },
+    // Kept as stored: a live reply's placeholder must read back as
+    // streaming. Rows interrupted by an app exit are repaired once at
+    // startup (ChatRepositoryImpl.recoverInterruptedReplies).
+    status: MessageStatus.fromName(status),
     failureCode: failureCode == null ? null : FailureCode.fromName(failureCode),
   );
 }

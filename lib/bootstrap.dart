@@ -98,6 +98,9 @@ Future<void> bootstrap() async {
     (s) => s,
     (_) => AppSettings.defaults(),
   );
+  // Replies cut off by the app exiting are shown as stopped. Awaited so it
+  // finishes before the UI can start a new reply.
+  await graph.chat.recoverInterruptedReplies();
   // Finish any deletes whose undo window closed when the app was killed.
   unawaited(graph.conversations.purgeDeleted());
 
