@@ -66,6 +66,11 @@ class MarkdownView extends StatelessWidget {
         color: theme.colorScheme.outlineVariant,
         borderRadius: Radii.smAll,
       ),
+      // Size columns to their content and let wide tables scroll sideways
+      // (the package adds the scroll view for intrinsic widths). The default
+      // flex widths squeeze columns on phones and split words mid-word.
+      tableColumnWidth: const IntrinsicColumnWidth(),
+      tableScrollbarThumbVisibility: false,
       tableHead: text.labelLarge,
       tableBody: text.bodyMedium,
       tableCellsPadding: const EdgeInsets.symmetric(

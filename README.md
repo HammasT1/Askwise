@@ -1,30 +1,44 @@
+<a id="top"></a>
+
 <div align="center">
 
-# ✦ Askwise
-
-**A fast, private, cross-platform AI chat app built with Flutter.**
-
-Streams replies from any OpenAI-compatible API, keeps your conversations on your device, and runs out of the box in demo mode without an API key.
+<img src="docs/banner.svg" alt="Askwise: ask anything, think clearly" width="100%">
 
 <br>
 
-![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
-![Riverpod](https://img.shields.io/badge/state-Riverpod%203-5B4BEA)
-![Platforms](https://img.shields.io/badge/platforms-Android%20·%20iOS%20·%20Web%20·%20Desktop-9333EA)
+### A fast, private, cross-platform AI chat app built with Flutter
+
+Streams replies from any OpenAI-compatible API, keeps every conversation on your device,<br>
+and runs out of the box in demo mode, no API key needed.
+
+<br>
+
+<a href="https://github.com/HammasT1/Askwise/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the Android APK"></a>
+&nbsp;
+<a href="#-quick-start"><img src="https://img.shields.io/badge/Run%20from%20source-Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Run from source"></a>
+
+<br><br>
+
 [![CI](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml/badge.svg)](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/HammasT1/Askwise?color=5B4BEA&label=release)](https://github.com/HammasT1/Askwise/releases/latest)
 ![Tests](https://img.shields.io/badge/tests-170%20passing-2EA44F)
 ![Coverage](https://img.shields.io/badge/coverage%20%28domain%20%2B%20data%29-96%25-2EA44F)
+![Platforms](https://img.shields.io/badge/platforms-Android%20·%20iOS%20·%20Web%20·%20Desktop-9333EA)
 
 <br>
 
-[Features](#-features) ·
-[Screenshots](#-screenshots) ·
-[Quick start](#-quick-start) ·
-[Connect a real API key](#-connect-a-real-api-key) ·
-[Architecture](#-architecture) ·
-[Project structure](#-project-structure) ·
-[Testing](#-testing)
+<b>
+<a href="#-features">Features</a> &nbsp;•&nbsp;
+<a href="#-screenshots">Screenshots</a> &nbsp;•&nbsp;
+<a href="#-quick-start">Quick start</a> &nbsp;•&nbsp;
+<a href="#-connect-a-real-api-key">Connect a key</a> &nbsp;•&nbsp;
+<a href="#-architecture">Architecture</a> &nbsp;•&nbsp;
+<a href="#-testing">Testing</a>
+</b>
+
+<br><br>
+
+<img src="docs/screenshots/desktop_dark.png" alt="Askwise on a wide screen, dark theme: conversation list beside a chat with a highlighted Dart code block" width="92%">
 
 </div>
 
@@ -85,17 +99,35 @@ Streams replies from any OpenAI-compatible API, keeps your conversations on your
 </tr>
 </table>
 
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 📸 Screenshots
 
-> Screenshots are placeholders. Save images to `docs/screenshots/` using the file names below and they will appear here.
+<div align="center">
 
-| Light | Dark | Wide (two-pane) |
-| :---: | :---: | :---: |
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/screenshots/onboarding.png" alt="Welcome screen" width="200"><br><sub><b>Welcome</b><br>connect a key or try the demo</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/chats.png" alt="Conversation list" width="200"><br><sub><b>Conversations</b><br>search, rename, undo delete</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/chat_light.png" alt="Chat with a highlighted code block, light theme" width="200"><br><sub><b>Code blocks</b><br>highlighting and one-tap copy</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/chat_dark.png" alt="Chat with a markdown table, dark theme" width="200"><br><sub><b>Dark theme</b><br>full markdown, tables included</sub></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/desktop_light.png" alt="Askwise on a wide screen, light theme" width="92%">
+<br>
+<sub>Tablets, desktop and web get a two-pane layout with a navigation rail.</sub>
+
+</div>
+
+---: | :---: | :---: |
 | ![Chat, light theme](docs/screenshots/chat_light.png) | ![Chat, dark theme](docs/screenshots/chat_dark.png) | ![Two-pane layout](docs/screenshots/two_pane.png) |
 | **Onboarding** | **Code blocks** | **Settings** |
 | ![Onboarding](docs/screenshots/onboarding.png) | ![Code block](docs/screenshots/code_block.png) | ![Settings](docs/screenshots/settings.png) |
+
+<div align="right"><a href="#top">⬆ back to top</a></div>
 
 ---
 
@@ -126,6 +158,8 @@ In demo mode a built-in mock provider streams realistic markdown replies, includ
 | `/error server` | Server error |
 
 Debug builds and all tests use the mock provider. Release builds default to the real provider.
+
+<div align="right"><a href="#top">⬆ back to top</a></div>
 
 ---
 
@@ -159,6 +193,8 @@ flutter run \
 | `ASKWISE_MODEL` | any model ID | `gpt-4o-mini` |
 | `ASKWISE_FF_ATTACHMENTS` | `true`, `false` | `true` (button is a placeholder) |
 | `ASKWISE_FF_VOICE` | `true`, `false` | `true` (button is a placeholder) |
+
+<div align="right"><a href="#top">⬆ back to top</a></div>
 
 ---
 
@@ -229,6 +265,16 @@ sequenceDiagram
 
 ### 🧰 Tech stack
 
+<p>
+<img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart">
+<img src="https://img.shields.io/badge/Riverpod-5B4BEA?style=flat-square" alt="Riverpod">
+<img src="https://img.shields.io/badge/go__router-02569B?style=flat-square" alt="go_router">
+<img src="https://img.shields.io/badge/dio-0175C2?style=flat-square" alt="dio">
+<img src="https://img.shields.io/badge/SQLite%20·%20drift-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite with drift">
+<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+</p>
+
 | Concern | Choice |
 | --- | --- |
 | State & DI | `flutter_riverpod` + `riverpod_annotation` (code generation) |
@@ -242,9 +288,14 @@ sequenceDiagram
 | Connectivity | `connectivity_plus` |
 | Testing | `flutter_test`, `mocktail`, `fake_async`, Riverpod `ProviderContainer.test` |
 
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 📁 Project structure
+
+<details>
+<summary><b>Show the folder tree</b></summary>
 
 ```text
 lib/
@@ -275,6 +326,10 @@ test/                          # mirrors lib/; helpers/ holds fakes and mocks
 web/                           # includes sqlite3.wasm + drift_worker.js for drift on the web
 ```
 
+</details>
+
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 🧪 Testing
@@ -293,6 +348,8 @@ flutter test --coverage                           # writes coverage/lcov.info
 | Data | Repositories with mocked data sources, drift data sources (in-memory database), mock and OpenAI-compatible providers |
 | Presentation | Chat controller (send, stop, regenerate, errors), chat screen and conversation list widget tests |
 
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 📦 Building
@@ -306,11 +363,16 @@ flutter build linux                # Linux desktop
 > [!NOTE]
 > **Linux desktop** needs the libsecret development package for secure storage: `sudo dnf install libsecret-devel` (Fedora) or `sudo apt install libsecret-1-dev` (Debian/Ubuntu).
 
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 🖼 Optional assets
 
 The app ships **without asset files** and uses system fonts and built-in icons. To brand it, add these files and register them in `pubspec.yaml`. Every path is declared in [`lib/core/assets/app_assets.dart`](lib/core/assets/app_assets.dart).
+
+<details>
+<summary><b>Show the asset list</b></summary>
 
 | Path | Purpose |
 | --- | --- |
@@ -327,6 +389,10 @@ The app ships **without asset files** and uses system fonts and built-in icons. 
 | `assets/fonts/Inter-{Regular,Medium,SemiBold,Bold}.ttf` | UI font |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | Code font |
 
+</details>
+
+<div align="right"><a href="#top">⬆ back to top</a></div>
+
 ---
 
 ## 🗺 Roadmap
@@ -340,6 +406,8 @@ The app ships **without asset files** and uses system fonts and built-in icons. 
 
 <div align="center">
 
-Made with Flutter by **Muhammad Hammas Rasheed**
+**If Askwise is useful to you, consider giving it a ⭐**
+
+Made with 💜 and Flutter by **Muhammad Hammas Rasheed**
 
 </div>
