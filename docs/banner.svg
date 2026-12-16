@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Askwise: ask anything, think clearly">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14112b"/>
+      <stop offset="1" stop-color="#0b0a16"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B4BEA"/>
+      <stop offset="1" stop-color="#9333EA"/>
+    </linearGradient>
+    <radialGradient id="blobA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5B4BEA" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5B4BEA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9333EA" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#9333EA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <circle cx="180" cy="80" r="300" fill="url(#blobA)"/>
+  <circle cx="1120" cy="360" r="320" fill="url(#blobB)"/>
+  <circle cx="900" cy="40" r="220" fill="url(#blobC)"/>
+
+  <!-- Brand mark: rounded tile with sparkles -->
+  <g transform="translate(140 120)">
+    <rect width="160" height="160" rx="40" fill="url(#brand)"/>
+    <path fill="#fff" d="M72 38 C76 62 86 72 110 76 C86 80 76 90 72 114 C68 90 58 80 34 76 C58 72 68 62 72 38 Z"/>
+    <path fill="#fff" d="M114 92 C116 104 121 109 133 111 C121 113 116 118 114 130 C112 118 107 113 95 111 C107 109 112 104 114 92 Z"/>
+    <path fill="#fff" opacity="0.9" d="M112 30 C113.5 38 117 41.5 125 43 C117 44.5 113.5 48 112 56 C110.5 48 107 44.5 99 43 C107 41.5 110.5 38 112 30 Z"/>
+  </g>
+
+  <text x="350" y="205" fill="#ffffff" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-2">Askwise</text>
+  <text x="354" y="255" fill="#c4bdf5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="500">Ask anything. Think clearly.</text>
+
+  <!-- Feature chips -->
+  <g font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e9e6ff">
+    <rect x="354" y="290" width="170" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="439" y="316" text-anchor="middle">Live streaming</text>
+    <rect x="536" y="290" width="199" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="635" y="316" text-anchor="middle">Private by design</text>
+    <rect x="747" y="290" width="276" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="885" y="316" text-anchor="middle">Any OpenAI-compatible API</text>
+    <rect x="1035" y="290" width="170" height="40" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="1120" y="316" text-anchor="middle">Cross-platform</text>
+  </g>
+
+  <!-- Decorative chat bubbles -->
+  <g transform="translate(1000 110)">
+    <rect x="20" y="0" width="200" height="44" rx="22" fill="url(#brand)"/>
+    <rect x="44" y="18" width="150" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+    <rect x="0" y="62" width="220" height="92" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.16"/>
+    <rect x="20" y="84" width="170" height="8" rx="4" fill="#ffffff" fill-opacity="0.6"/>
+    <rect x="20" y="104" width="130" height="8" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="20" y="124" width="90" height="8" rx="4" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="116" y="120" width="3" height="16" rx="1.5" fill="#a78bfa"/>
+  </g>
+</svg>
