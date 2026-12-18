@@ -208,6 +208,98 @@ final class RenameConversationUseCaseProvider
 String _$renameConversationUseCaseHash() =>
     r'b017075e46d0c731cefce9f5ad5886fe36f36f48';
 
+@ProviderFor(setSystemPromptUseCase)
+final setSystemPromptUseCaseProvider = SetSystemPromptUseCaseProvider._();
+
+final class SetSystemPromptUseCaseProvider
+    extends
+        $FunctionalProvider<SetSystemPrompt, SetSystemPrompt, SetSystemPrompt>
+    with $Provider<SetSystemPrompt> {
+  SetSystemPromptUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'setSystemPromptUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$setSystemPromptUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<SetSystemPrompt> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SetSystemPrompt create(Ref ref) {
+    return setSystemPromptUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SetSystemPrompt value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SetSystemPrompt>(value),
+    );
+  }
+}
+
+String _$setSystemPromptUseCaseHash() =>
+    r'49d585a3e3b532a0ad4e38c96f7f57f7443d0628';
+
+@ProviderFor(setConversationModelUseCase)
+final setConversationModelUseCaseProvider =
+    SetConversationModelUseCaseProvider._();
+
+final class SetConversationModelUseCaseProvider
+    extends
+        $FunctionalProvider<
+          SetConversationModel,
+          SetConversationModel,
+          SetConversationModel
+        >
+    with $Provider<SetConversationModel> {
+  SetConversationModelUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'setConversationModelUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$setConversationModelUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<SetConversationModel> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SetConversationModel create(Ref ref) {
+    return setConversationModelUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SetConversationModel value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SetConversationModel>(value),
+    );
+  }
+}
+
+String _$setConversationModelUseCaseHash() =>
+    r'ef9afdce5e90f962125b538c204cfe0b5f0121b0';
+
 @ProviderFor(deleteConversationUseCase)
 final deleteConversationUseCaseProvider = DeleteConversationUseCaseProvider._();
 

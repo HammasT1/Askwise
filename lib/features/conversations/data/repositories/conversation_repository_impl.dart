@@ -48,6 +48,8 @@ final class ConversationRepositoryImpl implements ConversationRepository {
     required String id,
     required String title,
     required DateTime createdAt,
+    String? systemPrompt,
+    String? model,
   }) => Result.guard(() async {
     await _local.insert(
       ConversationsCompanion.insert(
@@ -55,6 +57,8 @@ final class ConversationRepositoryImpl implements ConversationRepository {
         title: title,
         createdAt: _ms(createdAt),
         updatedAt: _ms(createdAt),
+        systemPrompt: Value(systemPrompt),
+        model: Value(model),
       ),
     );
     return Conversation(
@@ -62,8 +66,24 @@ final class ConversationRepositoryImpl implements ConversationRepository {
       title: title,
       createdAt: createdAt,
       updatedAt: createdAt,
+      systemPrompt: systemPrompt,
+      model: model,
     );
   }, onError: _storage);
+
+  @override
+  Future<Result<Unit>> setSystemPrompt(String id, String? systemPrompt) =>
+      _write(
+        () => _local.update(
+          id,
+          ConversationsCompanion(systemPrompt: Value(systemPrompt)),
+        ),
+      );
+
+  @override
+  Future<Result<Unit>> setModel(String id, String? model) => _write(
+    () => _local.update(id, ConversationsCompanion(model: Value(model))),
+  );
 
   @override
   Future<Result<Unit>> touch(

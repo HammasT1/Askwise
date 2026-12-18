@@ -143,6 +143,47 @@ final class ConnectivityServiceProvider
 String _$connectivityServiceHash() =>
     r'6b20262c53e40f45d150f47ba8caf777802d72ad';
 
+@ProviderFor(fileService)
+final fileServiceProvider = FileServiceProvider._();
+
+final class FileServiceProvider
+    extends $FunctionalProvider<FileService, FileService, FileService>
+    with $Provider<FileService> {
+  FileServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'fileServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$fileServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<FileService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  FileService create(Ref ref) {
+    return fileService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FileService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FileService>(value),
+    );
+  }
+}
+
+String _$fileServiceHash() => r'8b56a71ae62700f8e04511a50ffdfbd25decb52a';
+
 /// `true` while the device has a network route.
 
 @ProviderFor(isOnline)

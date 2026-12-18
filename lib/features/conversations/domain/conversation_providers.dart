@@ -24,6 +24,14 @@ RenameConversation renameConversationUseCase(Ref ref) =>
     RenameConversation(ref.watch(conversationRepositoryProvider));
 
 @riverpod
+SetSystemPrompt setSystemPromptUseCase(Ref ref) =>
+    SetSystemPrompt(ref.watch(conversationRepositoryProvider));
+
+@riverpod
+SetConversationModel setConversationModelUseCase(Ref ref) =>
+    SetConversationModel(ref.watch(conversationRepositoryProvider));
+
+@riverpod
 DeleteConversation deleteConversationUseCase(Ref ref) =>
     DeleteConversation(ref.watch(conversationRepositoryProvider));
 

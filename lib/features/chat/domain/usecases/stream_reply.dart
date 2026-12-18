@@ -59,13 +59,20 @@ final class StreamReply {
       createdAt: createdAt,
       status: MessageStatus.streaming,
     );
+    final conversation = await _conversations.getConversation(conversationId);
+    if (conversation case Err(:final failure)) return Err(failure);
+    final options = (
+      systemPrompt: conversation.valueOrNull?.systemPrompt,
+      model: conversation.valueOrNull?.model,
+    );
+
     final saved = await _chat.saveMessage(placeholder);
     if (saved case Err(:final failure)) return Err(failure);
 
     final requestId = _idGenerator();
     return Ok((
       requestId: requestId,
-      updates: _run(requestId, placeholder, context),
+      updates: _run(requestId, placeholder, context, options),
     ));
   }
 
@@ -73,6 +80,7 @@ final class StreamReply {
     String requestId,
     ChatMessage placeholder,
     List<ChatMessage> context,
+    ({String? systemPrompt, String? model}) options,
   ) async* {
     final buffer = StringBuffer();
     var current = placeholder;
@@ -81,6 +89,8 @@ final class StreamReply {
     await for (final event in _chat.streamReply(
       requestId: requestId,
       history: context,
+      systemPrompt: options.systemPrompt,
+      model: options.model,
     )) {
       switch (event) {
         case ReplyDelta(:final text):

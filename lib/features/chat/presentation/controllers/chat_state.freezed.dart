@@ -20,7 +20,10 @@ mixin _$ChatState {
 /// persisted row until the database catches up.
  ChatMessage? get overlay; bool get isLoading; bool get isGenerating;/// User message currently being edited, if any.
  String? get editingMessageId;/// Failure not attached to a message (load/send errors).
- Failure? get failure;
+ Failure? get failure;/// Instructions picked before the conversation exists. Applied when the
+/// first message creates it.
+ String? get draftSystemPrompt;/// Model picked before the conversation exists.
+ String? get draftModel;
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +35,20 @@ $ChatStateCopyWith<ChatState> get copyWith => _$ChatStateCopyWithImpl<ChatState>
 @override
 bool operator ==(Object other) {
   final _this = this as ChatState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&const DeepCollectionEquality().equals(other.persisted, _this.persisted)&&(identical(other.overlay, _this.overlay) || other.overlay == _this.overlay)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isGenerating, _this.isGenerating) || other.isGenerating == _this.isGenerating)&&(identical(other.editingMessageId, _this.editingMessageId) || other.editingMessageId == _this.editingMessageId)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&const DeepCollectionEquality().equals(other.persisted, _this.persisted)&&(identical(other.overlay, _this.overlay) || other.overlay == _this.overlay)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isGenerating, _this.isGenerating) || other.isGenerating == _this.isGenerating)&&(identical(other.editingMessageId, _this.editingMessageId) || other.editingMessageId == _this.editingMessageId)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.draftSystemPrompt, _this.draftSystemPrompt) || other.draftSystemPrompt == _this.draftSystemPrompt)&&(identical(other.draftModel, _this.draftModel) || other.draftModel == _this.draftModel));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ChatState;
-  return Object.hash(runtimeType,_this.conversationId,const DeepCollectionEquality().hash(_this.persisted),_this.overlay,_this.isLoading,_this.isGenerating,_this.editingMessageId,_this.failure);
+  return Object.hash(runtimeType,_this.conversationId,const DeepCollectionEquality().hash(_this.persisted),_this.overlay,_this.isLoading,_this.isGenerating,_this.editingMessageId,_this.failure,_this.draftSystemPrompt,_this.draftModel);
 }
 
 @override
 String toString() {
   final _this = this as ChatState;
-  return 'ChatState(conversationId: ${_this.conversationId}, persisted: ${_this.persisted}, overlay: ${_this.overlay}, isLoading: ${_this.isLoading}, isGenerating: ${_this.isGenerating}, editingMessageId: ${_this.editingMessageId}, failure: ${_this.failure})';
+  return 'ChatState(conversationId: ${_this.conversationId}, persisted: ${_this.persisted}, overlay: ${_this.overlay}, isLoading: ${_this.isLoading}, isGenerating: ${_this.isGenerating}, editingMessageId: ${_this.editingMessageId}, failure: ${_this.failure}, draftSystemPrompt: ${_this.draftSystemPrompt}, draftModel: ${_this.draftModel})';
 }
 
 
@@ -56,7 +59,7 @@ abstract mixin class $ChatStateCopyWith<$Res>  {
   factory $ChatStateCopyWith(ChatState value, $Res Function(ChatState) _then) = _$ChatStateCopyWithImpl;
 @useResult
 $Res call({
- String conversationId, List<ChatMessage> persisted, ChatMessage? overlay, bool isLoading, bool isGenerating, String? editingMessageId, Failure? failure
+ String conversationId, List<ChatMessage> persisted, ChatMessage? overlay, bool isLoading, bool isGenerating, String? editingMessageId, Failure? failure, String? draftSystemPrompt, String? draftModel
 });
 
 
@@ -73,7 +76,7 @@ class _$ChatStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? conversationId = null,Object? persisted = null,Object? overlay = freezed,Object? isLoading = null,Object? isGenerating = null,Object? editingMessageId = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? conversationId = null,Object? persisted = null,Object? overlay = freezed,Object? isLoading = null,Object? isGenerating = null,Object? editingMessageId = freezed,Object? failure = freezed,Object? draftSystemPrompt = freezed,Object? draftModel = freezed,}) {
   return _then(ChatState(
 conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,persisted: null == persisted ? _self.persisted : persisted // ignore: cast_nullable_to_non_nullable
@@ -82,7 +85,9 @@ as ChatMessage?,isLoading: null == isLoading ? _self.isLoading : isLoading // ig
 as bool,isGenerating: null == isGenerating ? _self.isGenerating : isGenerating // ignore: cast_nullable_to_non_nullable
 as bool,editingMessageId: freezed == editingMessageId ? _self.editingMessageId : editingMessageId // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,
+as Failure?,draftSystemPrompt: freezed == draftSystemPrompt ? _self.draftSystemPrompt : draftSystemPrompt // ignore: cast_nullable_to_non_nullable
+as String?,draftModel: freezed == draftModel ? _self.draftModel : draftModel // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of ChatState
@@ -179,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure,  String? draftSystemPrompt,  String? draftModel)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChatState() when $default != null:
-return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure);case _:
+return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure,_that.draftSystemPrompt,_that.draftModel);case _:
   return orElse();
 
 }
@@ -200,10 +205,10 @@ return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoadi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure,  String? draftSystemPrompt,  String? draftModel)  $default,) {final _that = this;
 switch (_that) {
 case _ChatState():
-return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure);case _:
+return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure,_that.draftSystemPrompt,_that.draftModel);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -220,10 +225,10 @@ return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoadi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String conversationId,  List<ChatMessage> persisted,  ChatMessage? overlay,  bool isLoading,  bool isGenerating,  String? editingMessageId,  Failure? failure,  String? draftSystemPrompt,  String? draftModel)?  $default,) {final _that = this;
 switch (_that) {
 case _ChatState() when $default != null:
-return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure);case _:
+return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoading,_that.isGenerating,_that.editingMessageId,_that.failure,_that.draftSystemPrompt,_that.draftModel);case _:
   return null;
 
 }
@@ -235,7 +240,7 @@ return $default(_that.conversationId,_that.persisted,_that.overlay,_that.isLoadi
 
 
 class _ChatState extends ChatState {
-  const _ChatState({required this.conversationId,  List<ChatMessage> persisted = const <ChatMessage>[], this.overlay, this.isLoading = true, this.isGenerating = false, this.editingMessageId, this.failure}): _persisted = persisted,super._();
+  const _ChatState({required this.conversationId,  List<ChatMessage> persisted = const <ChatMessage>[], this.overlay, this.isLoading = true, this.isGenerating = false, this.editingMessageId, this.failure, this.draftSystemPrompt, this.draftModel}): _persisted = persisted,super._();
   
 
 @override final  String conversationId;
@@ -257,6 +262,11 @@ class _ChatState extends ChatState {
 @override final  String? editingMessageId;
 /// Failure not attached to a message (load/send errors).
 @override final  Failure? failure;
+/// Instructions picked before the conversation exists. Applied when the
+/// first message creates it.
+@override final  String? draftSystemPrompt;
+/// Model picked before the conversation exists.
+@override final  String? draftModel;
 
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
@@ -268,18 +278,18 @@ _$ChatStateCopyWith<_ChatState> get copyWith => __$ChatStateCopyWithImpl<_ChatSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&const DeepCollectionEquality().equals(other.persisted, _persisted)&&(identical(other.overlay, overlay) || other.overlay == overlay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isGenerating, isGenerating) || other.isGenerating == isGenerating)&&(identical(other.editingMessageId, editingMessageId) || other.editingMessageId == editingMessageId)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&const DeepCollectionEquality().equals(other.persisted, _persisted)&&(identical(other.overlay, overlay) || other.overlay == overlay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isGenerating, isGenerating) || other.isGenerating == isGenerating)&&(identical(other.editingMessageId, editingMessageId) || other.editingMessageId == editingMessageId)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.draftSystemPrompt, draftSystemPrompt) || other.draftSystemPrompt == draftSystemPrompt)&&(identical(other.draftModel, draftModel) || other.draftModel == draftModel));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,conversationId,const DeepCollectionEquality().hash(_persisted),overlay,isLoading,isGenerating,editingMessageId,failure);
+    return Object.hash(runtimeType,conversationId,const DeepCollectionEquality().hash(_persisted),overlay,isLoading,isGenerating,editingMessageId,failure,draftSystemPrompt,draftModel);
 }
 
 @override
 String toString() {
-    return 'ChatState(conversationId: $conversationId, persisted: $persisted, overlay: $overlay, isLoading: $isLoading, isGenerating: $isGenerating, editingMessageId: $editingMessageId, failure: $failure)';
+    return 'ChatState(conversationId: $conversationId, persisted: $persisted, overlay: $overlay, isLoading: $isLoading, isGenerating: $isGenerating, editingMessageId: $editingMessageId, failure: $failure, draftSystemPrompt: $draftSystemPrompt, draftModel: $draftModel)';
 }
 
 
@@ -290,7 +300,7 @@ abstract mixin class _$ChatStateCopyWith<$Res> implements $ChatStateCopyWith<$Re
   factory _$ChatStateCopyWith(_ChatState value, $Res Function(_ChatState) _then) = __$ChatStateCopyWithImpl;
 @override @useResult
 $Res call({
- String conversationId, List<ChatMessage> persisted, ChatMessage? overlay, bool isLoading, bool isGenerating, String? editingMessageId, Failure? failure
+ String conversationId, List<ChatMessage> persisted, ChatMessage? overlay, bool isLoading, bool isGenerating, String? editingMessageId, Failure? failure, String? draftSystemPrompt, String? draftModel
 });
 
 
@@ -307,7 +317,7 @@ class __$ChatStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? conversationId = null,Object? persisted = null,Object? overlay = freezed,Object? isLoading = null,Object? isGenerating = null,Object? editingMessageId = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? conversationId = null,Object? persisted = null,Object? overlay = freezed,Object? isLoading = null,Object? isGenerating = null,Object? editingMessageId = freezed,Object? failure = freezed,Object? draftSystemPrompt = freezed,Object? draftModel = freezed,}) {
   return _then(_ChatState(
 conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,persisted: null == persisted ? _self._persisted : persisted // ignore: cast_nullable_to_non_nullable
@@ -316,7 +326,9 @@ as ChatMessage?,isLoading: null == isLoading ? _self.isLoading : isLoading // ig
 as bool,isGenerating: null == isGenerating ? _self.isGenerating : isGenerating // ignore: cast_nullable_to_non_nullable
 as bool,editingMessageId: freezed == editingMessageId ? _self.editingMessageId : editingMessageId // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,
+as Failure?,draftSystemPrompt: freezed == draftSystemPrompt ? _self.draftSystemPrompt : draftSystemPrompt // ignore: cast_nullable_to_non_nullable
+as String?,draftModel: freezed == draftModel ? _self.draftModel : draftModel // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

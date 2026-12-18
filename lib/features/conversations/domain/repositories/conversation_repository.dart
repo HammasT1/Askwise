@@ -15,7 +15,15 @@ abstract interface class ConversationRepository {
     required String id,
     required String title,
     required DateTime createdAt,
+    String? systemPrompt,
+    String? model,
   });
+
+  /// Replaces the conversation's custom instructions (`null` clears them).
+  Future<Result<Unit>> setSystemPrompt(String id, String? systemPrompt);
+
+  /// Sets the conversation's model (`null` returns to the default).
+  Future<Result<Unit>> setModel(String id, String? model);
 
   /// Bumps `updatedAt` and stores a short preview of the latest message.
   Future<Result<Unit>> touch(

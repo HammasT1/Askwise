@@ -52,7 +52,13 @@ final class MockAiProvider implements AiProvider {
     final simulated = _simulatedError(prompt);
     if (simulated != null) throw simulated;
 
-    final reply = compose(prompt, turn: request.messages.length);
+    final instructions = request.messages
+        .where((m) => m.role == 'system')
+        .firstOrNull
+        ?.content;
+    final reply =
+        '${instructionsNote(instructions)}'
+        '${compose(prompt, turn: request.messages.length)}';
     for (final match in _token.allMatches(reply)) {
       if (token.isCancelled) return;
       yield ChatChunk(delta: match.group(0)!);
@@ -99,6 +105,15 @@ final class MockAiProvider implements AiProvider {
       );
     }
     return const AiStreamException('Simulated server error', statusCode: 500);
+  }
+
+  /// A quoted line showing that custom instructions reached the provider;
+  /// empty without them. Public for tests.
+  static String instructionsNote(String? instructions) {
+    final text = instructions?.replaceAll(RegExp(r'\s+'), ' ').trim() ?? '';
+    if (text.isEmpty) return '';
+    final short = text.length > 80 ? '${text.substring(0, 80)}…' : text;
+    return '> *Demo: following your instructions: “$short”*\n\n';
   }
 
   /// Picks a response shaped by the prompt. Public for tests.

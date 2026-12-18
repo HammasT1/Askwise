@@ -12,6 +12,8 @@ import '../../../../core/utils/clipboard_helper.dart';
 import '../../../../core/widgets/ambient_background.dart';
 import '../../../../core/widgets/measure_size.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../backup/presentation/backup_actions_ui.dart';
+import '../../../conversations/domain/personas.dart';
 import '../../../conversations/presentation/controllers/conversations_controller.dart';
 import '../../../conversations/presentation/widgets/conversation_actions_ui.dart';
 import '../../../settings/presentation/controllers/settings_controller.dart';
@@ -20,6 +22,7 @@ import '../controllers/chat_controller.dart';
 import '../controllers/chat_state.dart';
 import '../widgets/chat_app_bar.dart';
 import '../widgets/chat_composer.dart';
+import '../widgets/chat_options_sheet.dart';
 import '../widgets/empty_chat_view.dart';
 import '../widgets/message_bubble.dart';
 import '../widgets/message_list.dart';
@@ -79,6 +82,38 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _input.clear();
   }
 
+  Future<void> _openOptions({
+    required String? systemPrompt,
+    required String? model,
+    required String? defaultModel,
+  }) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final options = await ChatOptionsSheet.show(
+      context,
+      systemPrompt: systemPrompt,
+      model: model,
+      defaultModel: defaultModel,
+    );
+    if (options == null || !mounted) return;
+    final results = [
+      if (options.systemPrompt != systemPrompt)
+        await _controller.setSystemPrompt(options.systemPrompt),
+      if (options.model != model) await _controller.setModel(options.model),
+    ];
+    for (final result in results) {
+      if (result case Err(:final failure)) {
+        messenger.showSnackBar(SnackBar(content: Text(failure.description)));
+        return;
+      }
+    }
+  }
+
+  /// Short label for the active instructions, or `null` when there are none.
+  static String? _instructionsLabel(String? systemPrompt) {
+    if (systemPrompt == null) return null;
+    return Persona.matching(systemPrompt)?.name ?? 'Custom instructions';
+  }
+
   void _back() {
     if (context.canPop()) {
       context.pop();
@@ -108,11 +143,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final settings = ref.watch(settingsControllerProvider);
 
     final title = conversation?.title ?? 'New chat';
+    // Until the first message creates the conversation, the draft applies.
+    final systemPrompt = conversation == null
+        ? state.draftSystemPrompt
+        : conversation.systemPrompt;
+    final model = conversation == null ? state.draftModel : conversation.model;
+    final isDemo = settings.providerKind == AiProviderKind.mock;
+    final instructions = _instructionsLabel(systemPrompt);
     final subtitle = state.isGenerating
         ? 'Typing…'
-        : settings.providerKind == AiProviderKind.mock
-        ? 'Demo mode · responses are simulated'
-        : settings.model;
+        : [
+            if (isDemo)
+              instructions == null
+                  ? 'Demo mode · responses are simulated'
+                  : 'Demo mode'
+            else
+              model ?? settings.model,
+            ?instructions,
+          ].join(' · ');
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -123,9 +171,30 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         subtitle: subtitle,
         showBack: !isTwoPane(context),
         onBack: _back,
+        onOptions: () => _openOptions(
+          systemPrompt: systemPrompt,
+          model: model,
+          defaultModel: isDemo ? null : settings.model,
+        ),
         onRename: conversation == null
             ? null
             : () => ConversationActionsUi.rename(context, ref, conversation),
+        onCopyMarkdown: conversation == null
+            ? null
+            : () => BackupActionsUi.exportConversation(
+                context,
+                ref,
+                conversation.id,
+                copy: true,
+              ),
+        onExport: conversation == null
+            ? null
+            : () => BackupActionsUi.exportConversation(
+                context,
+                ref,
+                conversation.id,
+                copy: false,
+              ),
         onDelete: conversation == null
             ? null
             : () => ConversationActionsUi.delete(

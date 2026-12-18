@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../database/app_database.dart';
+import '../files/file_service.dart';
 import '../network/connectivity_service.dart';
 import '../storage/secure_store.dart';
 
@@ -17,6 +18,9 @@ SecureStore secureStore(Ref ref) => PlatformSecureStore();
 @Riverpod(keepAlive: true)
 ConnectivityService connectivityService(Ref ref) =>
     PlatformConnectivityService();
+
+@Riverpod(keepAlive: true)
+FileService fileService(Ref ref) => const PlatformFileService();
 
 /// `true` while the device has a network route.
 @Riverpod(keepAlive: true)

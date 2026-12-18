@@ -21,7 +21,7 @@ and runs out of the box in demo mode, no API key needed.
 
 [![CI](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml/badge.svg)](https://github.com/HammasT1/Askwise/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/HammasT1/Askwise?color=5B4BEA&label=release)](https://github.com/HammasT1/Askwise/releases/latest)
-![Tests](https://img.shields.io/badge/tests-170%20passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-202%20passing-2EA44F)
 ![Coverage](https://img.shields.io/badge/coverage%20%28domain%20%2B%20data%29-96%25-2EA44F)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20·%20iOS%20·%20Web%20·%20Desktop-9333EA)
 
@@ -58,6 +58,8 @@ and runs out of the box in demo mode, no API key needed.
 - Markdown with syntax-highlighted code blocks: language label, copy button, horizontal scroll
 - Smart auto-scroll that pauses when you scroll up, plus a *jump to latest* button
 - Sticky day headers
+- **Personas and custom instructions** for each chat, sent as the system prompt
+- **Model picker for each chat**, listed from your provider, with your settings model as the default
 
 </td>
 <td width="50%" valign="top">
@@ -67,6 +69,8 @@ and runs out of the box in demo mode, no API key needed.
 - Delete with an **Undo** snackbar
 - Titles generated automatically from the first message
 - Everything is stored locally in SQLite (drift)
+- Export a chat as Markdown (file or clipboard)
+- **Backup and restore** every chat to a JSON file. Your API key is never included
 
 ### 🛡 Reliable by design
 - Clear error states with retry: network, invalid key, rate limit

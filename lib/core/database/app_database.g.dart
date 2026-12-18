@@ -38,6 +38,26 @@ class $ConversationsTable extends Conversations
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _systemPromptMeta = const VerificationMeta(
+    'systemPrompt',
+  );
+  @override
+  late final GeneratedColumn<String> systemPrompt = GeneratedColumn<String>(
+    'system_prompt',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modelMeta = const VerificationMeta('model');
+  @override
+  late final GeneratedColumn<String> model = GeneratedColumn<String>(
+    'model',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -80,6 +100,8 @@ class $ConversationsTable extends Conversations
     id,
     title,
     lastMessagePreview,
+    systemPrompt,
+    model,
     createdAt,
     updatedAt,
     isDeleted,
@@ -116,6 +138,21 @@ class $ConversationsTable extends Conversations
           data['last_message_preview']!,
           _lastMessagePreviewMeta,
         ),
+      );
+    }
+    if (data.containsKey('system_prompt')) {
+      context.handle(
+        _systemPromptMeta,
+        systemPrompt.isAcceptableOrUnknown(
+          data['system_prompt']!,
+          _systemPromptMeta,
+        ),
+      );
+    }
+    if (data.containsKey('model')) {
+      context.handle(
+        _modelMeta,
+        model.isAcceptableOrUnknown(data['model']!, _modelMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -161,6 +198,14 @@ class $ConversationsTable extends Conversations
         DriftSqlType.string,
         data['${effectivePrefix}last_message_preview'],
       ),
+      systemPrompt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}system_prompt'],
+      ),
+      model: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
@@ -187,6 +232,14 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
   final String title;
   final String? lastMessagePreview;
 
+  /// Instructions sent as the system message with every request. Added in
+  /// schema version 2.
+  final String? systemPrompt;
+
+  /// Model for this conversation; `null` uses the one from settings. Added
+  /// in schema version 3.
+  final String? model;
+
   /// Epoch milliseconds (UTC). Integers keep sub-second ordering exact.
   final int createdAt;
   final int updatedAt;
@@ -198,6 +251,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     required this.id,
     required this.title,
     this.lastMessagePreview,
+    this.systemPrompt,
+    this.model,
     required this.createdAt,
     required this.updatedAt,
     required this.isDeleted,
@@ -209,6 +264,12 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     map['title'] = Variable<String>(title);
     if (!nullToAbsent || lastMessagePreview != null) {
       map['last_message_preview'] = Variable<String>(lastMessagePreview);
+    }
+    if (!nullToAbsent || systemPrompt != null) {
+      map['system_prompt'] = Variable<String>(systemPrompt);
+    }
+    if (!nullToAbsent || model != null) {
+      map['model'] = Variable<String>(model);
     }
     map['created_at'] = Variable<int>(createdAt);
     map['updated_at'] = Variable<int>(updatedAt);
@@ -223,6 +284,12 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       lastMessagePreview: lastMessagePreview == null && nullToAbsent
           ? const Value.absent()
           : Value(lastMessagePreview),
+      systemPrompt: systemPrompt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(systemPrompt),
+      model: model == null && nullToAbsent
+          ? const Value.absent()
+          : Value(model),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       isDeleted: Value(isDeleted),
@@ -240,6 +307,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       lastMessagePreview: serializer.fromJson<String?>(
         json['lastMessagePreview'],
       ),
+      systemPrompt: serializer.fromJson<String?>(json['systemPrompt']),
+      model: serializer.fromJson<String?>(json['model']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       isDeleted: serializer.fromJson<bool>(json['isDeleted']),
@@ -252,6 +321,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'lastMessagePreview': serializer.toJson<String?>(lastMessagePreview),
+      'systemPrompt': serializer.toJson<String?>(systemPrompt),
+      'model': serializer.toJson<String?>(model),
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'isDeleted': serializer.toJson<bool>(isDeleted),
@@ -262,6 +333,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     String? id,
     String? title,
     Value<String?> lastMessagePreview = const Value.absent(),
+    Value<String?> systemPrompt = const Value.absent(),
+    Value<String?> model = const Value.absent(),
     int? createdAt,
     int? updatedAt,
     bool? isDeleted,
@@ -271,6 +344,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     lastMessagePreview: lastMessagePreview.present
         ? lastMessagePreview.value
         : this.lastMessagePreview,
+    systemPrompt: systemPrompt.present ? systemPrompt.value : this.systemPrompt,
+    model: model.present ? model.value : this.model,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     isDeleted: isDeleted ?? this.isDeleted,
@@ -282,6 +357,10 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
       lastMessagePreview: data.lastMessagePreview.present
           ? data.lastMessagePreview.value
           : this.lastMessagePreview,
+      systemPrompt: data.systemPrompt.present
+          ? data.systemPrompt.value
+          : this.systemPrompt,
+      model: data.model.present ? data.model.value : this.model,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       isDeleted: data.isDeleted.present ? data.isDeleted.value : this.isDeleted,
@@ -294,6 +373,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('lastMessagePreview: $lastMessagePreview, ')
+          ..write('systemPrompt: $systemPrompt, ')
+          ..write('model: $model, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('isDeleted: $isDeleted')
@@ -306,6 +387,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
     id,
     title,
     lastMessagePreview,
+    systemPrompt,
+    model,
     createdAt,
     updatedAt,
     isDeleted,
@@ -317,6 +400,8 @@ class ConversationRow extends DataClass implements Insertable<ConversationRow> {
           other.id == this.id &&
           other.title == this.title &&
           other.lastMessagePreview == this.lastMessagePreview &&
+          other.systemPrompt == this.systemPrompt &&
+          other.model == this.model &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.isDeleted == this.isDeleted);
@@ -326,6 +411,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
   final Value<String> id;
   final Value<String> title;
   final Value<String?> lastMessagePreview;
+  final Value<String?> systemPrompt;
+  final Value<String?> model;
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<bool> isDeleted;
@@ -334,6 +421,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.lastMessagePreview = const Value.absent(),
+    this.systemPrompt = const Value.absent(),
+    this.model = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.isDeleted = const Value.absent(),
@@ -343,6 +432,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     required String id,
     required String title,
     this.lastMessagePreview = const Value.absent(),
+    this.systemPrompt = const Value.absent(),
+    this.model = const Value.absent(),
     required int createdAt,
     required int updatedAt,
     this.isDeleted = const Value.absent(),
@@ -355,6 +446,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     Expression<String>? id,
     Expression<String>? title,
     Expression<String>? lastMessagePreview,
+    Expression<String>? systemPrompt,
+    Expression<String>? model,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<bool>? isDeleted,
@@ -365,6 +458,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
       if (title != null) 'title': title,
       if (lastMessagePreview != null)
         'last_message_preview': lastMessagePreview,
+      if (systemPrompt != null) 'system_prompt': systemPrompt,
+      if (model != null) 'model': model,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (isDeleted != null) 'is_deleted': isDeleted,
@@ -376,6 +471,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     Value<String>? id,
     Value<String>? title,
     Value<String?>? lastMessagePreview,
+    Value<String?>? systemPrompt,
+    Value<String?>? model,
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<bool>? isDeleted,
@@ -385,6 +482,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
       id: id ?? this.id,
       title: title ?? this.title,
       lastMessagePreview: lastMessagePreview ?? this.lastMessagePreview,
+      systemPrompt: systemPrompt ?? this.systemPrompt,
+      model: model ?? this.model,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       isDeleted: isDeleted ?? this.isDeleted,
@@ -403,6 +502,12 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
     }
     if (lastMessagePreview.present) {
       map['last_message_preview'] = Variable<String>(lastMessagePreview.value);
+    }
+    if (systemPrompt.present) {
+      map['system_prompt'] = Variable<String>(systemPrompt.value);
+    }
+    if (model.present) {
+      map['model'] = Variable<String>(model.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
@@ -425,6 +530,8 @@ class ConversationsCompanion extends UpdateCompanion<ConversationRow> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('lastMessagePreview: $lastMessagePreview, ')
+          ..write('systemPrompt: $systemPrompt, ')
+          ..write('model: $model, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('isDeleted: $isDeleted, ')
@@ -1155,6 +1262,8 @@ typedef $$ConversationsTableCreateCompanionBuilder =
       required String id,
       required String title,
       Value<String?> lastMessagePreview,
+      Value<String?> systemPrompt,
+      Value<String?> model,
       required int createdAt,
       required int updatedAt,
       Value<bool> isDeleted,
@@ -1165,6 +1274,8 @@ typedef $$ConversationsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> title,
       Value<String?> lastMessagePreview,
+      Value<String?> systemPrompt,
+      Value<String?> model,
       Value<int> createdAt,
       Value<int> updatedAt,
       Value<bool> isDeleted,
@@ -1220,6 +1331,16 @@ class $$ConversationsTableFilterComposer
 
   ColumnFilters<String> get lastMessagePreview => $composableBuilder(
     column: $table.lastMessagePreview,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get systemPrompt => $composableBuilder(
+    column: $table.systemPrompt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get model => $composableBuilder(
+    column: $table.model,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1288,6 +1409,16 @@ class $$ConversationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get systemPrompt => $composableBuilder(
+    column: $table.systemPrompt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -1323,6 +1454,14 @@ class $$ConversationsTableAnnotationComposer
     column: $table.lastMessagePreview,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get systemPrompt => $composableBuilder(
+    column: $table.systemPrompt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get model =>
+      $composableBuilder(column: $table.model, builder: (column) => column);
 
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -1390,6 +1529,8 @@ class $$ConversationsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> lastMessagePreview = const Value.absent(),
+                Value<String?> systemPrompt = const Value.absent(),
+                Value<String?> model = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<bool> isDeleted = const Value.absent(),
@@ -1398,6 +1539,8 @@ class $$ConversationsTableTableManager
                 id: id,
                 title: title,
                 lastMessagePreview: lastMessagePreview,
+                systemPrompt: systemPrompt,
+                model: model,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 isDeleted: isDeleted,
@@ -1408,6 +1551,8 @@ class $$ConversationsTableTableManager
                 required String id,
                 required String title,
                 Value<String?> lastMessagePreview = const Value.absent(),
+                Value<String?> systemPrompt = const Value.absent(),
+                Value<String?> model = const Value.absent(),
                 required int createdAt,
                 required int updatedAt,
                 Value<bool> isDeleted = const Value.absent(),
@@ -1416,6 +1561,8 @@ class $$ConversationsTableTableManager
                 id: id,
                 title: title,
                 lastMessagePreview: lastMessagePreview,
+                systemPrompt: systemPrompt,
+                model: model,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 isDeleted: isDeleted,

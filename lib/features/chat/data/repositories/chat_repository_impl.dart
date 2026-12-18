@@ -59,16 +59,28 @@ final class ChatRepositoryImpl implements ChatRepository {
   Stream<ReplyEvent> streamReply({
     required String requestId,
     required List<ChatMessage> history,
+    String? systemPrompt,
+    String? model,
   }) async* {
     final token = CancelToken();
     _inFlight[requestId] = token;
     try {
-      final (:provider, :model) = await _resolver.resolve();
+      final resolved = await _resolver.resolve();
       final request = ChatRequest(
-        model: model,
-        messages: [for (final m in history) m.toDto()],
+        model: (model == null || model.trim().isEmpty) ? resolved.model : model,
+        messages: [
+          if (systemPrompt != null && systemPrompt.trim().isNotEmpty)
+            ChatMessageDto(
+              role: MessageRole.system.name,
+              content: systemPrompt,
+            ),
+          for (final m in history) m.toDto(),
+        ],
       );
-      await for (final chunk in provider.streamCompletion(request, token)) {
+      await for (final chunk in resolved.provider.streamCompletion(
+        request,
+        token,
+      )) {
         if (token.isCancelled) break;
         if (chunk.delta.isNotEmpty) yield ReplyDelta(chunk.delta);
       }

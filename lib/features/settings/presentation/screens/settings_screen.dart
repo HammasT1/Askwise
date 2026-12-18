@@ -8,6 +8,7 @@ import '../../../../core/error/result.dart';
 import '../../../../core/theme/tokens.dart';
 import '../../../../core/widgets/brand_mark.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../backup/presentation/backup_actions_ui.dart';
 import '../../domain/entities/app_settings.dart';
 import '../controllers/settings_controller.dart';
 import '../widgets/api_key_field.dart';
@@ -120,6 +121,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       await _run(_controller.clearAllData, success: 'All chats deleted');
     }
   }
+
+  Future<void> _withBusy(Future<void> Function() action) async {
+    setState(() => _busy = true);
+    try {
+      await action();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _exportBackup() =>
+      _withBusy(() => BackupActionsUi.exportBackup(context, ref));
+
+  Future<void> _restoreBackup() =>
+      _withBusy(() => BackupActionsUi.restoreBackup(context, ref));
 
   @override
   Widget build(BuildContext context) {
@@ -270,8 +286,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 SettingsSection(
                   title: 'Data',
                   icon: Icons.storage_rounded,
-                  description: 'Conversations are stored only on this device.',
+                  description:
+                      'Conversations are stored only on this device. Back '
+                      'them up to a file to move them or keep them safe. '
+                      'Backups never include your API key.',
                   children: [
+                    Wrap(
+                      spacing: Spacing.sm,
+                      runSpacing: Spacing.sm,
+                      children: [
+                        FilledButton.tonalIcon(
+                          onPressed: _busy ? null : _exportBackup,
+                          icon: const Icon(Icons.upload_file_rounded),
+                          label: const Text('Export backup'),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: _busy ? null : _restoreBackup,
+                          icon: const Icon(Icons.restore_rounded),
+                          label: const Text('Restore from backup'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: Spacing.md),
                     OutlinedButton.icon(
                       onPressed: _busy ? null : _clearData,
                       style: OutlinedButton.styleFrom(

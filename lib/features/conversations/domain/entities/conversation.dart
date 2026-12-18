@@ -10,5 +10,11 @@ abstract class Conversation with _$Conversation {
     required DateTime createdAt,
     required DateTime updatedAt,
     String? lastMessagePreview,
+
+    /// Custom instructions for the model; `null` means none.
+    String? systemPrompt,
+
+    /// Model id for this conversation; `null` uses the default from settings.
+    String? model,
   }) = _Conversation;
 }

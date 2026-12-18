@@ -14,7 +14,10 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.subtitle,
     required this.showBack,
     required this.onBack,
+    this.onOptions,
     this.onRename,
+    this.onCopyMarkdown,
+    this.onExport,
     this.onDelete,
   });
 
@@ -26,7 +29,10 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String subtitle;
   final bool showBack;
   final VoidCallback onBack;
+  final VoidCallback? onOptions;
   final VoidCallback? onRename;
+  final VoidCallback? onCopyMarkdown;
+  final VoidCallback? onExport;
   final VoidCallback? onDelete;
 
   @override
@@ -82,6 +88,12 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ],
                 ),
               ),
+              if (onOptions != null)
+                IconButton(
+                  tooltip: 'Chat settings',
+                  onPressed: onOptions,
+                  icon: const Icon(Icons.tune_rounded),
+                ),
               if (onRename != null || onDelete != null)
                 PopupMenuButton<VoidCallback>(
                   tooltip: 'Chat options',
@@ -96,6 +108,24 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                             Icons.drive_file_rename_outline_rounded,
                           ),
                           title: Text('Rename'),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                    if (onCopyMarkdown != null)
+                      PopupMenuItem(
+                        value: onCopyMarkdown,
+                        child: const ListTile(
+                          leading: Icon(Icons.content_copy_rounded),
+                          title: Text('Copy as Markdown'),
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                    if (onExport != null)
+                      PopupMenuItem(
+                        value: onExport,
+                        child: const ListTile(
+                          leading: Icon(Icons.file_download_outlined),
+                          title: Text('Export as Markdown'),
                           contentPadding: EdgeInsets.zero,
                         ),
                       ),

@@ -240,4 +240,20 @@ void main() {
     expect(find.text('Copy'), findsOneWidget);
     expect(find.text('Edit and resend'), findsOneWidget);
   });
+
+  testWidgets('chat settings apply a persona to the conversation', (
+    tester,
+  ) async {
+    await pumpChat(tester);
+    await tester.tap(find.byTooltip('Chat settings'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Patient tutor'));
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(conversations.live.single.systemPrompt, contains('patient tutor'));
+    expect(find.textContaining('Patient tutor'), findsOneWidget);
+  });
 }

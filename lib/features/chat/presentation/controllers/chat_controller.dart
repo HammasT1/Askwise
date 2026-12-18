@@ -6,6 +6,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/config/app_constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
+import '../../../conversations/domain/conversation_providers.dart';
+import '../../../conversations/domain/usecases/conversation_usecases.dart';
 import '../../domain/chat_providers.dart';
 import '../../domain/entities/chat_message.dart';
 import '../../domain/usecases/stream_reply.dart';
@@ -63,6 +65,8 @@ class ChatController extends _$ChatController {
         ? await ref.read(sendMessageUseCaseProvider)(
             conversationId: conversationId,
             text: text,
+            systemPrompt: state.draftSystemPrompt,
+            model: state.draftModel,
           )
         : await ref.read(editMessageUseCaseProvider)(
             conversationId: conversationId,
@@ -93,6 +97,25 @@ class ChatController extends _$ChatController {
   void stop() {
     final id = _requestId;
     if (id != null) ref.read(cancelReplyUseCaseProvider)(id);
+  }
+
+  /// Sets the conversation's custom instructions (`null` or blank clears
+  /// them). Before the first message they are kept as a draft.
+  Future<Result<Unit>> setSystemPrompt(String? prompt) async {
+    final normalized = SetSystemPrompt.normalize(prompt);
+    if (normalized case Err(:final failure)) return Err(failure);
+    final value = normalized.valueOrNull;
+    state = state.copyWith(draftSystemPrompt: value);
+    // Updates nothing while the conversation doesn't exist yet.
+    return ref.read(setSystemPromptUseCaseProvider)(conversationId, value);
+  }
+
+  /// Picks the model for this conversation (`null` or blank uses the
+  /// default from settings). Before the first message it is a draft.
+  Future<Result<Unit>> setModel(String? model) {
+    final value = SetConversationModel.normalize(model);
+    state = state.copyWith(draftModel: value);
+    return ref.read(setConversationModelUseCaseProvider)(conversationId, value);
   }
 
   void startEditing(String messageId) {

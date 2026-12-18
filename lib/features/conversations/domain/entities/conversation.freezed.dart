@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Conversation {
 
- String get id; String get title; DateTime get createdAt; DateTime get updatedAt; String? get lastMessagePreview;
+ String get id; String get title; DateTime get createdAt; DateTime get updatedAt; String? get lastMessagePreview;/// Custom instructions for the model; `null` means none.
+ String? get systemPrompt;/// Model id for this conversation; `null` uses the default from settings.
+ String? get model;
 /// Create a copy of Conversation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +29,20 @@ $ConversationCopyWith<Conversation> get copyWith => _$ConversationCopyWithImpl<C
 @override
 bool operator ==(Object other) {
   final _this = this as Conversation;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Conversation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.lastMessagePreview, _this.lastMessagePreview) || other.lastMessagePreview == _this.lastMessagePreview));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Conversation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.lastMessagePreview, _this.lastMessagePreview) || other.lastMessagePreview == _this.lastMessagePreview)&&(identical(other.systemPrompt, _this.systemPrompt) || other.systemPrompt == _this.systemPrompt)&&(identical(other.model, _this.model) || other.model == _this.model));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Conversation;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.createdAt,_this.updatedAt,_this.lastMessagePreview);
+  return Object.hash(runtimeType,_this.id,_this.title,_this.createdAt,_this.updatedAt,_this.lastMessagePreview,_this.systemPrompt,_this.model);
 }
 
 @override
 String toString() {
   final _this = this as Conversation;
-  return 'Conversation(id: ${_this.id}, title: ${_this.title}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, lastMessagePreview: ${_this.lastMessagePreview})';
+  return 'Conversation(id: ${_this.id}, title: ${_this.title}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, lastMessagePreview: ${_this.lastMessagePreview}, systemPrompt: ${_this.systemPrompt}, model: ${_this.model})';
 }
 
 
@@ -51,7 +53,7 @@ abstract mixin class $ConversationCopyWith<$Res>  {
   factory $ConversationCopyWith(Conversation value, $Res Function(Conversation) _then) = _$ConversationCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, DateTime createdAt, DateTime updatedAt, String? lastMessagePreview
+ String id, String title, DateTime createdAt, DateTime updatedAt, String? lastMessagePreview, String? systemPrompt, String? model
 });
 
 
@@ -68,13 +70,15 @@ class _$ConversationCopyWithImpl<$Res>
 
 /// Create a copy of Conversation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? createdAt = null,Object? updatedAt = null,Object? lastMessagePreview = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? createdAt = null,Object? updatedAt = null,Object? lastMessagePreview = freezed,Object? systemPrompt = freezed,Object? model = freezed,}) {
   return _then(Conversation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,lastMessagePreview: freezed == lastMessagePreview ? _self.lastMessagePreview : lastMessagePreview // ignore: cast_nullable_to_non_nullable
+as String?,systemPrompt: freezed == systemPrompt ? _self.systemPrompt : systemPrompt // ignore: cast_nullable_to_non_nullable
+as String?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -160,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview,  String? systemPrompt,  String? model)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Conversation() when $default != null:
-return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview);case _:
+return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview,_that.systemPrompt,_that.model);case _:
   return orElse();
 
 }
@@ -181,10 +185,10 @@ return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastM
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview,  String? systemPrompt,  String? model)  $default,) {final _that = this;
 switch (_that) {
 case _Conversation():
-return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview);case _:
+return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview,_that.systemPrompt,_that.model);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +205,10 @@ return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastM
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  DateTime createdAt,  DateTime updatedAt,  String? lastMessagePreview,  String? systemPrompt,  String? model)?  $default,) {final _that = this;
 switch (_that) {
 case _Conversation() when $default != null:
-return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview);case _:
+return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastMessagePreview,_that.systemPrompt,_that.model);case _:
   return null;
 
 }
@@ -216,7 +220,7 @@ return $default(_that.id,_that.title,_that.createdAt,_that.updatedAt,_that.lastM
 
 
 class _Conversation implements Conversation {
-  const _Conversation({required this.id, required this.title, required this.createdAt, required this.updatedAt, this.lastMessagePreview});
+  const _Conversation({required this.id, required this.title, required this.createdAt, required this.updatedAt, this.lastMessagePreview, this.systemPrompt, this.model});
   
 
 @override final  String id;
@@ -224,6 +228,10 @@ class _Conversation implements Conversation {
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
 @override final  String? lastMessagePreview;
+/// Custom instructions for the model; `null` means none.
+@override final  String? systemPrompt;
+/// Model id for this conversation; `null` uses the default from settings.
+@override final  String? model;
 
 /// Create a copy of Conversation
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +243,18 @@ _$ConversationCopyWith<_Conversation> get copyWith => __$ConversationCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Conversation&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.lastMessagePreview, lastMessagePreview) || other.lastMessagePreview == lastMessagePreview));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Conversation&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.lastMessagePreview, lastMessagePreview) || other.lastMessagePreview == lastMessagePreview)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.model, model) || other.model == model));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,createdAt,updatedAt,lastMessagePreview);
+    return Object.hash(runtimeType,id,title,createdAt,updatedAt,lastMessagePreview,systemPrompt,model);
 }
 
 @override
 String toString() {
-    return 'Conversation(id: $id, title: $title, createdAt: $createdAt, updatedAt: $updatedAt, lastMessagePreview: $lastMessagePreview)';
+    return 'Conversation(id: $id, title: $title, createdAt: $createdAt, updatedAt: $updatedAt, lastMessagePreview: $lastMessagePreview, systemPrompt: $systemPrompt, model: $model)';
 }
 
 
@@ -257,7 +265,7 @@ abstract mixin class _$ConversationCopyWith<$Res> implements $ConversationCopyWi
   factory _$ConversationCopyWith(_Conversation value, $Res Function(_Conversation) _then) = __$ConversationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, DateTime createdAt, DateTime updatedAt, String? lastMessagePreview
+ String id, String title, DateTime createdAt, DateTime updatedAt, String? lastMessagePreview, String? systemPrompt, String? model
 });
 
 
@@ -274,13 +282,15 @@ class __$ConversationCopyWithImpl<$Res>
 
 /// Create a copy of Conversation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? createdAt = null,Object? updatedAt = null,Object? lastMessagePreview = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? createdAt = null,Object? updatedAt = null,Object? lastMessagePreview = freezed,Object? systemPrompt = freezed,Object? model = freezed,}) {
   return _then(_Conversation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,lastMessagePreview: freezed == lastMessagePreview ? _self.lastMessagePreview : lastMessagePreview // ignore: cast_nullable_to_non_nullable
+as String?,systemPrompt: freezed == systemPrompt ? _self.systemPrompt : systemPrompt // ignore: cast_nullable_to_non_nullable
+as String?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

@@ -10,6 +10,9 @@ import 'core/database/app_database.dart';
 import 'core/di/core_providers.dart';
 import 'core/network/connectivity_service.dart';
 import 'core/storage/secure_store.dart';
+import 'features/backup/data/backup_local_data_source.dart';
+import 'features/backup/data/backup_repository_impl.dart';
+import 'features/backup/domain/backup_providers.dart';
 import 'features/chat/data/datasources/ai_provider_resolver.dart';
 import 'features/chat/data/datasources/chat_local_data_source.dart';
 import 'features/chat/data/repositories/chat_repository_impl.dart';
@@ -33,6 +36,7 @@ final class AppGraph {
     required this.settings,
     required this.conversations,
     required this.chat,
+    required this.backup,
   });
 
   factory AppGraph.build({
@@ -64,6 +68,7 @@ final class AppGraph {
         local: ChatLocalDataSource(database),
         resolver: resolver,
       ),
+      backup: BackupRepositoryImpl(BackupLocalDataSource(database)),
     );
   }
 
@@ -73,6 +78,7 @@ final class AppGraph {
   final SettingsRepositoryImpl settings;
   final ConversationRepositoryImpl conversations;
   final ChatRepositoryImpl chat;
+  final BackupRepositoryImpl backup;
 
   List<Override> overrides({required AppSettings initialSettings}) => [
     appDatabaseProvider.overrideWithValue(database),
@@ -81,6 +87,7 @@ final class AppGraph {
     settingsRepositoryProvider.overrideWithValue(settings),
     conversationRepositoryProvider.overrideWithValue(conversations),
     chatRepositoryProvider.overrideWithValue(chat),
+    backupRepositoryProvider.overrideWithValue(backup),
     initialSettingsProvider.overrideWithValue(initialSettings),
   ];
 }

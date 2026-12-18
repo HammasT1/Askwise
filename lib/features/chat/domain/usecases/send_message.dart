@@ -7,7 +7,8 @@ import '../entities/chat_message.dart';
 import '../repositories/chat_repository.dart';
 
 /// Validates and stores a user message. Creates the conversation on first
-/// send, titling it from the message text.
+/// send, titling it from the message text and applying the
+/// `systemPrompt` and `model` chosen before the conversation existed.
 final class SendMessage {
   SendMessage(
     this._chat,
@@ -26,6 +27,8 @@ final class SendMessage {
   Future<Result<ChatMessage>> call({
     required String conversationId,
     required String text,
+    String? systemPrompt,
+    String? model,
   }) async {
     final content = text.trim();
     if (content.isEmpty) {
@@ -43,6 +46,8 @@ final class SendMessage {
         id: conversationId,
         title: TitleGenerator.fromMessage(content),
         createdAt: now,
+        systemPrompt: systemPrompt,
+        model: model,
       );
       if (created case Err(:final failure)) return Err(failure);
     }

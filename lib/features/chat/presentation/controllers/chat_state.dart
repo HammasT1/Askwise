@@ -24,6 +24,13 @@ abstract class ChatState with _$ChatState {
 
     /// Failure not attached to a message (load/send errors).
     Failure? failure,
+
+    /// Instructions picked before the conversation exists. Applied when the
+    /// first message creates it.
+    String? draftSystemPrompt,
+
+    /// Model picked before the conversation exists.
+    String? draftModel,
   }) = _ChatState;
 
   const ChatState._();

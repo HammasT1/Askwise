@@ -6,6 +6,7 @@ import '../../../../core/error/result.dart';
 import '../../../../core/routing/routes.dart';
 import '../../../../core/utils/haptics.dart';
 import '../../../../core/widgets/state_views.dart';
+import '../../../backup/presentation/backup_actions_ui.dart';
 import '../../domain/entities/conversation.dart';
 import '../controllers/conversations_controller.dart';
 
@@ -95,6 +96,11 @@ abstract final class ConversationActionsUi {
               onTap: () => Navigator.pop(context, _MenuChoice.rename),
             ),
             ListTile(
+              leading: const Icon(Icons.file_download_outlined),
+              title: const Text('Export as Markdown'),
+              onTap: () => Navigator.pop(context, _MenuChoice.export),
+            ),
+            ListTile(
               leading: Icon(
                 Icons.delete_outline_rounded,
                 color: Theme.of(context).colorScheme.error,
@@ -113,6 +119,13 @@ abstract final class ConversationActionsUi {
     switch (choice) {
       case _MenuChoice.rename:
         await rename(context, ref, conversation);
+      case _MenuChoice.export:
+        await BackupActionsUi.exportConversation(
+          context,
+          ref,
+          conversation.id,
+          copy: false,
+        );
       case _MenuChoice.delete:
         await delete(
           context,
@@ -124,7 +137,7 @@ abstract final class ConversationActionsUi {
   }
 }
 
-enum _MenuChoice { rename, delete }
+enum _MenuChoice { rename, export, delete }
 
 class RenameDialog extends StatefulWidget {
   const RenameDialog({super.key, required this.initial});

@@ -9,6 +9,14 @@ class Conversations extends Table {
   TextColumn get title => text()();
   TextColumn get lastMessagePreview => text().nullable()();
 
+  /// Instructions sent as the system message with every request. Added in
+  /// schema version 2.
+  TextColumn get systemPrompt => text().nullable()();
+
+  /// Model for this conversation; `null` uses the one from settings. Added
+  /// in schema version 3.
+  TextColumn get model => text().nullable()();
+
   /// Epoch milliseconds (UTC). Integers keep sub-second ordering exact.
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
@@ -67,10 +75,18 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(conversations, conversations.systemPrompt);
+      }
+      if (from < 3) {
+        await m.addColumn(conversations, conversations.model);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

@@ -74,12 +74,16 @@ class FakeConversationRepository implements ConversationRepository {
     required String id,
     required String title,
     required DateTime createdAt,
+    String? systemPrompt,
+    String? model,
   }) async {
     final c = Conversation(
       id: id,
       title: title,
       createdAt: createdAt,
       updatedAt: createdAt,
+      systemPrompt: systemPrompt,
+      model: model,
     );
     _rows[id] = (c, false);
     _notify();
@@ -98,6 +102,26 @@ class FakeConversationRepository implements ConversationRepository {
         row.$1.copyWith(lastMessagePreview: preview, updatedAt: at),
         row.$2,
       );
+      _notify();
+    }
+    return const Ok(unit);
+  }
+
+  @override
+  Future<Result<Unit>> setSystemPrompt(String id, String? systemPrompt) async {
+    final row = _rows[id];
+    if (row != null) {
+      _rows[id] = (row.$1.copyWith(systemPrompt: systemPrompt), row.$2);
+      _notify();
+    }
+    return const Ok(unit);
+  }
+
+  @override
+  Future<Result<Unit>> setModel(String id, String? model) async {
+    final row = _rows[id];
+    if (row != null) {
+      _rows[id] = (row.$1.copyWith(model: model), row.$2);
       _notify();
     }
     return const Ok(unit);
@@ -152,6 +176,8 @@ class FakeChatRepository implements ChatRepository {
   StreamController<ReplyEvent>? _live;
 
   final List<List<ChatMessage>> requestedHistories = [];
+  final List<String?> requestedSystemPrompts = [];
+  final List<String?> requestedModels = [];
   final List<String> cancelled = [];
 
   List<ChatMessage> messagesOf(String conversationId) =>
@@ -199,8 +225,12 @@ class FakeChatRepository implements ChatRepository {
   Stream<ReplyEvent> streamReply({
     required String requestId,
     required List<ChatMessage> history,
+    String? systemPrompt,
+    String? model,
   }) {
     requestedHistories.add(history);
+    requestedSystemPrompts.add(systemPrompt);
+    requestedModels.add(model);
     if (!manualReplies) return Stream.fromIterable(script);
     _live = StreamController<ReplyEvent>();
     return _live!.stream;

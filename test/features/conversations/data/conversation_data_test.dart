@@ -211,7 +211,6 @@ void main() {
       await seed('a', 'A', 1, body: 'x');
       await db.clearConversations();
       expect(await db.select(db.conversations).get(), isEmpty);
-      expect(db.schemaVersion, 1);
     });
   });
 

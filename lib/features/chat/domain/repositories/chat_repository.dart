@@ -14,9 +14,13 @@ abstract interface class ChatRepository {
   Future<Result<Unit>> deleteMessages(List<String> ids);
 
   /// Streams an assistant reply for [history]. See [ReplyEvent].
+  /// A non-empty [systemPrompt] is sent first as the system message;
+  /// [model] overrides the model from settings.
   Stream<ReplyEvent> streamReply({
     required String requestId,
     required List<ChatMessage> history,
+    String? systemPrompt,
+    String? model,
   });
 
   /// Cancels the in-flight request started with [requestId], if any.

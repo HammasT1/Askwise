@@ -37,6 +37,44 @@ final class RenameConversation {
   }
 }
 
+/// Sets or clears a conversation's custom instructions.
+final class SetSystemPrompt {
+  const SetSystemPrompt(this._repository);
+  final ConversationRepository _repository;
+
+  static const int maxLength = 4000;
+
+  /// Trims [prompt]; blank becomes `null`. Returns the stored value.
+  static Result<String?> normalize(String? prompt) {
+    final clean = prompt?.trim() ?? '';
+    if (clean.isEmpty) return const Ok(null);
+    if (clean.length > maxLength) {
+      return const Err(ValidationFailure('Instructions are too long'));
+    }
+    return Ok(clean);
+  }
+
+  Future<Result<Unit>> call(String id, String? prompt) async =>
+      switch (normalize(prompt)) {
+        Ok(:final value) => await _repository.setSystemPrompt(id, value),
+        Err(:final failure) => Err(failure),
+      };
+}
+
+/// Picks the model for a conversation; blank returns to the default.
+final class SetConversationModel {
+  const SetConversationModel(this._repository);
+  final ConversationRepository _repository;
+
+  static String? normalize(String? model) {
+    final clean = model?.trim() ?? '';
+    return clean.isEmpty ? null : clean;
+  }
+
+  Future<Result<Unit>> call(String id, String? model) =>
+      _repository.setModel(id, normalize(model));
+}
+
 /// Soft-deletes so the action can be undone with [RestoreConversation].
 final class DeleteConversation {
   const DeleteConversation(this._repository);
